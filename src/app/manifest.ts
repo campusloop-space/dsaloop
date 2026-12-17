@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "DSALoop by https://campusloop.space/",
+    name: "DSALoop — CampusLoop DSA & Coding Workspace",
     short_name: "DSALoop",
     description:
       "DSALoop by https://campusloop.space/ — Full Online Compiler, LeetCode Practice Workspace, 185+ Company-Tagged Tracks, and 28 System Design Chapters.",
@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#FFF8ED",
-    theme_color: "#BD4B2A",
+    background_color: "#FFFFFF",
+    theme_color: "#6B3DF5",
     categories: ["education", "developer", "productivity"],
     lang: "en",
     icons: [

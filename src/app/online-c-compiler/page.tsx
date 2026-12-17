@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { getLanguageById } from "@/lib/compiler/languages";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { Watermark } from "@/components/ui/watermark";
 import { OnlineCompiler } from "@/components/compiler/online-compiler";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Terminal } from "lucide-react";
 
 const lang = getLanguageById("c")!;
 
@@ -43,30 +41,17 @@ export default function OnlineCCompilerPage() {
         ]}
       />
 
-      <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-xs font-bold text-primary">
-              <Terminal className="size-3.5" />
-              GCC 13.2 &bull; C17 &bull; Stdin &bull; Scanf
-            </span>
-          </div>
-          <h1 className="font-heading text-3xl sm:text-4xl font-black tracking-tight text-foreground">
-            Online C Compiler (GCC 13.2)
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
-            Write, compile, and execute C programs online in your browser with GCC. Supports pointers, memory allocation, standard input, and formatted console diagnostics.
-          </p>
-        </div>
-
-        <Watermark variant="pill" className="shrink-0 self-start sm:self-center" />
-      </div>
-
-      <Watermark
-        variant="banner"
-        className="mt-6 mb-8"
-        subtext="Practice fundamental C programming and college lab exercises online"
-      />
+      <header className="mt-6 mb-8 max-w-3xl">
+        <p className="text-xs font-mono text-muted-foreground">
+          GCC 13.2 · C17 · Stdin &amp; Scanf
+        </p>
+        <h1 className="mt-1.5 font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+          Online C Compiler (GCC 13.2)
+        </h1>
+        <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          Write, compile, and execute C programs online in your browser with GCC. Supports pointers, memory allocation, standard input, and formatted console diagnostics.
+        </p>
+      </header>
 
       <OnlineCompiler initialLanguageId="c" />
     </div>

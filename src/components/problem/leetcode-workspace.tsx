@@ -12,7 +12,6 @@ import {
   Cpu,
   Send,
   BookOpen,
-  Sparkles,
   ChevronLeft,
   FileText,
   Layers,
@@ -42,7 +41,7 @@ import type { Problem, SolutionFile } from "@/lib/schema/types";
 import { DifficultyBadge, Badge } from "@/components/ui/badge";
 import { CodeTabs } from "@/components/problem/code-tabs";
 import { MarkdownBody } from "@/components/markdown-body";
-import { Watermark } from "@/components/ui/watermark";
+import Image from "next/image";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CampusLoopUserButton } from "@/components/auth/campusloop-user-button";
 import { cn } from "@/lib/utils/cn";
@@ -298,110 +297,112 @@ export function LeetCodeWorkspace({
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground select-none">
-      {/* Top LeetCode Workspace Navigation Bar */}
-      <header className="h-12 border-b border-border/70 bg-card/70 px-3 sm:px-4 flex items-center justify-between gap-3 shrink-0 backdrop-blur-md">
+      {/* Top Workspace Header */}
+      <header className="h-14 border-b border-border bg-surface px-3 sm:px-5 flex items-center justify-between gap-3 shrink-0">
         {/* Left: Brand Link, Back Link & Problem Title */}
         <div className="flex items-center gap-2 min-w-0">
           <Link
             href="/"
-            className="group flex items-center gap-1.5 shrink-0 mr-1"
+            className="inline-flex items-center gap-2 shrink-0 mr-1 transition-ui hover:opacity-90"
             title="DSALoop Home"
           >
-            <div className="size-6.5 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary transition-all group-hover:scale-105">
-              <Sparkles className="size-3 text-primary" />
-            </div>
-            <span className="font-heading font-black text-sm tracking-tight text-foreground hidden sm:inline">
-              DSA<span className="text-primary font-black">Loop</span>
+            <Image
+              src="/campusloop-icon.svg"
+              alt=""
+              width={24}
+              height={24}
+              className="size-6 shrink-0"
+            />
+            <span className="font-heading font-extrabold text-sm tracking-tight text-foreground hidden sm:inline">
+              DSA<span className="text-primary">Loop</span>
             </span>
           </Link>
 
-          <span className="text-muted-foreground/40 hidden sm:inline">|</span>
+          <span className="text-border hidden sm:inline" aria-hidden>/</span>
 
           <Link
             href={`/problems/${slug}`}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors shrink-0"
-            title="Return to problem reading notes"
+            className="inline-flex h-9 items-center gap-1 rounded-full px-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-surface-muted transition-ui shrink-0"
+            title="Return to problem notes"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="size-4" />
             <span className="hidden md:inline">Notes</span>
           </Link>
 
-          <span className="text-muted-foreground/40 hidden sm:inline">|</span>
+          <span className="text-border hidden sm:inline" aria-hidden>/</span>
 
-          <span className="text-xs font-mono text-muted-foreground tabular-nums shrink-0">
+          <span className="text-xs font-mono text-fg-subtle tabular-nums shrink-0">
             #{problem.number}
           </span>
-          <h1 className="font-heading font-bold text-xs sm:text-sm tracking-tight text-foreground truncate max-w-[120px] sm:max-w-[240px]">
+          <h1 className="font-heading font-bold text-sm tracking-tight text-foreground truncate max-w-[130px] sm:max-w-[260px]">
             {title}
           </h1>
           <DifficultyBadge difficulty={problem.difficulty} />
-
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-primary/10 text-primary border border-primary/20 uppercase tracking-wider shrink-0 hidden sm:inline-block">
-            Beta
-          </span>
         </div>
 
-        {/* Center: Action Buttons (Run Code & Submit) */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* Center: Run & Submit */}
+        <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={handleRun}
             disabled={isRunning || isJudging}
-            className="h-7.5 px-3 rounded-lg border border-border/80 bg-card hover:bg-muted text-xs font-semibold text-foreground inline-flex items-center gap-1.5 transition-all shadow-2xs disabled:opacity-50 active:scale-95 cursor-pointer"
+            className="h-9 px-3.5 rounded-full border border-border bg-surface hover:bg-surface-muted text-xs font-semibold text-foreground inline-flex items-center gap-1.5 transition-ui press-scale disabled:opacity-50 cursor-pointer"
             title="Run code against active testcase (Ctrl+Enter)"
           >
-            <Play className={cn("w-3 h-3 text-emerald-500 fill-emerald-500", isRunning && "animate-spin")} />
+            <Play className={cn("size-3.5 text-success-text", isRunning && "animate-spin")} />
             <span className="hidden sm:inline">{isRunning ? "Running..." : "Run"}</span>
-            <kbd className="hidden lg:inline text-[9px] px-1 py-0.2 rounded bg-black/10 dark:bg-white/10 text-muted-foreground font-mono">
+            <kbd className="hidden lg:inline text-[10px] px-1.5 py-0.5 rounded bg-surface-muted text-muted-foreground font-mono">
               Ctrl+↵
             </kbd>
           </button>
 
           <button
+            type="button"
             onClick={handleSubmit}
             disabled={isRunning || isJudging}
-            className="h-7.5 px-3.5 rounded-lg bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold inline-flex items-center gap-1.5 shadow-2xs transition-all disabled:opacity-50 active:scale-95 cursor-pointer"
+            className="h-9 px-4 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold inline-flex items-center gap-1.5 transition-ui press-scale disabled:opacity-50 cursor-pointer"
             title="Submit solution to online judge"
           >
-            <Send className={cn("w-3 h-3", isJudging && "animate-pulse")} />
+            <Send className={cn("size-3.5", isJudging && "animate-pulse")} />
             <span>{isJudging ? "Judging..." : "Submit"}</span>
           </button>
         </div>
 
-        {/* Right: Theme Toggle, CampusLoop User Button & Watermark */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Right: Theme Toggle & CampusLoop Account */}
+        <div className="flex items-center gap-1.5 shrink-0">
           <ThemeToggle />
           <CampusLoopUserButton variant="workspace" />
-          <div className="hidden lg:block">
-            <Watermark variant="pill" />
-          </div>
         </div>
       </header>
 
       {/* Mobile Tab Switcher */}
-      <div className="flex md:hidden border-b border-border/60 bg-muted/30 px-2 py-1 text-xs">
+      <div className="flex md:hidden border-b border-border bg-surface-muted px-2 py-1.5 gap-1 text-xs">
         <button
+          type="button"
           onClick={() => setMobileTab("problem")}
           className={cn(
-            "flex-1 py-1.5 text-center font-semibold rounded-lg transition-all",
-            mobileTab === "problem" ? "bg-card text-foreground shadow-2xs" : "text-muted-foreground"
+            "flex-1 min-h-10 py-2 text-center font-semibold rounded-lg transition-ui cursor-pointer",
+            mobileTab === "problem" ? "bg-surface text-foreground border border-border" : "text-muted-foreground"
           )}
         >
           Description
         </button>
         <button
+          type="button"
           onClick={() => setMobileTab("code")}
           className={cn(
-            "flex-1 py-1.5 text-center font-semibold rounded-lg transition-all",
-            mobileTab === "code" ? "bg-card text-foreground shadow-2xs" : "text-muted-foreground"
+            "flex-1 min-h-10 py-2 text-center font-semibold rounded-lg transition-ui cursor-pointer",
+            mobileTab === "code" ? "bg-surface text-foreground border border-border" : "text-muted-foreground"
           )}
         >
           Code
         </button>
         <button
+          type="button"
           onClick={() => setMobileTab("console")}
           className={cn(
-            "flex-1 py-1.5 text-center font-semibold rounded-lg transition-all",
-            mobileTab === "console" ? "bg-card text-foreground shadow-2xs" : "text-muted-foreground"
+            "flex-1 min-h-10 py-2 text-center font-semibold rounded-lg transition-ui cursor-pointer",
+            mobileTab === "console" ? "bg-surface text-foreground border border-border" : "text-muted-foreground"
           )}
         >
           Console
@@ -409,52 +410,55 @@ export function LeetCodeWorkspace({
       </div>
 
       {/* Main Split Layout: Left Problem Details & Right Editor / Console */}
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border/70 overflow-hidden">
-        {/* Left Column: Problem Tabs (Description, Solutions, Submissions) */}
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border overflow-hidden">
+        {/* Left Column: Problem Tabs */}
         <div
           className={cn(
-            "flex flex-col h-[calc(100vh-48px)] overflow-hidden bg-card/30",
+            "flex flex-col flex-1 md:h-[calc(100vh-3.5rem)] overflow-hidden bg-surface",
             mobileTab !== "problem" && "hidden md:flex"
           )}
         >
           {/* Left Panel Tabs Bar */}
-          <div className="flex items-center border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs gap-1 shrink-0">
+          <div className="flex items-center border-b border-border bg-surface-muted px-3 py-2 text-xs gap-1 shrink-0">
             <button
+              type="button"
               onClick={() => setLeftTab("description")}
               className={cn(
-                "px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5",
+                "h-8 px-3 rounded-lg font-medium transition-ui flex items-center gap-1.5 cursor-pointer",
                 leftTab === "description"
-                  ? "bg-card text-foreground font-semibold shadow-2xs"
+                  ? "bg-surface text-foreground font-semibold border border-border"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <FileText className="w-3.5 h-3.5" />
+              <FileText className="size-3.5" />
               <span>Description</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setLeftTab("solutions")}
               className={cn(
-                "px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5",
+                "h-8 px-3 rounded-lg font-medium transition-ui flex items-center gap-1.5 cursor-pointer",
                 leftTab === "solutions"
-                  ? "bg-card text-foreground font-semibold shadow-2xs"
+                  ? "bg-surface text-foreground font-semibold border border-border"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <BookOpen className="w-3.5 h-3.5" />
+              <BookOpen className="size-3.5" />
               <span>Solutions</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setLeftTab("submissions")}
               className={cn(
-                "px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5",
+                "h-8 px-3 rounded-lg font-medium transition-ui flex items-center gap-1.5 cursor-pointer",
                 leftTab === "submissions"
-                  ? "bg-card text-foreground font-semibold shadow-2xs"
+                  ? "bg-surface text-foreground font-semibold border border-border"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <History className="w-3.5 h-3.5" />
+              <History className="size-3.5" />
               <span>Submissions</span>
             </button>
           </div>
@@ -565,19 +569,19 @@ export function LeetCodeWorkspace({
                         className={cn(
                           "p-3 rounded-xl border text-xs flex items-center justify-between",
                           sub.verdict === "ACCEPTED"
-                            ? "border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300"
-                            : "border-rose-500/20 bg-rose-500/5 text-rose-700 dark:text-rose-300"
+                            ? "border-success/30 bg-success-subtle text-success-text"
+                            : "border-danger/30 bg-danger-subtle text-danger-text"
                         )}
                       >
                         <div className="flex items-center gap-2">
                           {sub.verdict === "ACCEPTED" ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                            <CheckCircle2 className="size-4 text-success-text" />
                           ) : (
-                            <XCircle className="w-4 h-4 text-rose-500" />
+                            <XCircle className="size-4 text-danger-text" />
                           )}
                           <span className="font-bold">{sub.verdict}</span>
                         </div>
-                        <div className="flex items-center gap-3 font-mono text-[11px] text-muted-foreground">
+                        <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground tabular-nums">
                           <span>{sub.timeMs}ms</span>
                           <span>{sub.date}</span>
                         </div>
@@ -593,17 +597,17 @@ export function LeetCodeWorkspace({
         {/* Right Column: CodeMirror 6 Editor & Console Drawer */}
         <div
           className={cn(
-            "flex flex-col h-[calc(100vh-48px)] overflow-hidden bg-background",
+            "flex flex-col flex-1 md:h-[calc(100vh-3.5rem)] overflow-hidden bg-background",
             mobileTab === "problem" && "hidden md:flex"
           )}
         >
           {/* Editor Header Bar (Language, Template, Reset) */}
-          <div className="flex items-center justify-between border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs shrink-0">
+          <div className="flex items-center justify-between border-b border-border bg-surface-muted px-3 py-2 text-xs shrink-0">
             <div className="flex items-center gap-2">
               <select
                 value={selectedLang}
                 onChange={(e) => handleLanguageChange(e.target.value)}
-                className="h-7 rounded-lg bg-card border border-border/80 px-2 text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary shadow-2xs cursor-pointer"
+                className="h-8 rounded-lg bg-surface border border-border px-2.5 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
                 aria-label="Editor Language"
               >
                 {availableLangIds.map((lid) => {
@@ -618,26 +622,28 @@ export function LeetCodeWorkspace({
 
               {hasReference && (
                 <button
+                  type="button"
                   onClick={loadReferenceSolution}
-                  className="h-7 px-2 rounded-lg border border-border/60 bg-muted/40 hover:bg-muted text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-all"
+                  className="h-8 px-2.5 rounded-lg border border-border bg-surface hover:bg-surface-sunken text-xs font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-ui cursor-pointer"
                   title="Load reference solution into editor"
                 >
-                  <BookOpen className="w-3 h-3" />
+                  <BookOpen className="size-3.5" />
                   <span>Reference</span>
                 </button>
               )}
 
               <button
+                type="button"
                 onClick={resetToTemplate}
-                className="h-7 px-2 rounded-lg border border-border/60 bg-muted/40 hover:bg-muted text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-all"
+                className="h-8 px-2.5 rounded-lg border border-border bg-surface hover:bg-surface-sunken text-xs font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-ui cursor-pointer"
                 title="Reset to starter scaffold template"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="size-3.5" />
                 <span>Reset</span>
               </button>
             </div>
 
-            <span className="text-[11px] font-mono text-muted-foreground hidden sm:inline">
+            <span className="text-xs font-mono text-fg-subtle hidden sm:inline">
               Ctrl+Enter to run
             </span>
           </div>
@@ -651,67 +657,70 @@ export function LeetCodeWorkspace({
               height="100%"
               onRun={handleRun}
               storageKey={`dsaloop:draft:${slug}:${selectedLang}`}
-              className="h-full rounded-none border-none shadow-none"
+              className="h-full rounded-none border-none"
             />
           </div>
 
           {/* Bottom Console Drawer */}
-          <div className="h-64 sm:h-72 border-t border-border/70 bg-card/90 flex flex-col shrink-0 overflow-hidden">
+          <div className="h-64 sm:h-72 border-t border-border bg-surface flex flex-col shrink-0 overflow-hidden">
             {/* Console Drawer Navigation */}
-            <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-3 py-1.5 text-xs shrink-0">
+            <div className="flex items-center justify-between border-b border-border bg-surface-muted px-3 py-2 text-xs shrink-0">
               <div className="flex items-center gap-1">
                 <button
+                  type="button"
                   onClick={() => setConsoleTab("cases")}
                   className={cn(
-                    "px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1",
+                    "h-8 px-2.5 rounded-lg font-medium transition-ui flex items-center gap-1.5 cursor-pointer",
                     consoleTab === "cases"
-                      ? "bg-card text-foreground font-semibold shadow-2xs"
+                      ? "bg-surface text-foreground font-semibold border border-border"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  <Layers className="w-3 h-3" />
+                  <Layers className="size-3.5" />
                   <span>Test Cases ({testCases.length})</span>
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => setConsoleTab("run_result")}
                   className={cn(
-                    "px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1",
+                    "h-8 px-2.5 rounded-lg font-medium transition-ui flex items-center gap-1.5 cursor-pointer",
                     consoleTab === "run_result"
-                      ? "bg-card text-foreground font-semibold shadow-2xs"
+                      ? "bg-surface text-foreground font-semibold border border-border"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  <Play className="w-3 h-3 text-emerald-500" />
+                  <Play className="size-3.5 text-success-text" />
                   <span>Run Result</span>
                   {runResult && (
                     <span
                       className={cn(
-                        "w-2 h-2 rounded-full",
-                        runResult.passed ? "bg-emerald-500" : "bg-rose-500"
+                        "size-2 rounded-full",
+                        runResult.passed ? "bg-success" : "bg-danger"
                       )}
                     />
                   )}
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => setConsoleTab("judge_result")}
                   className={cn(
-                    "px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1",
+                    "h-8 px-2.5 rounded-lg font-medium transition-ui flex items-center gap-1.5 cursor-pointer",
                     consoleTab === "judge_result"
-                      ? "bg-card text-foreground font-semibold shadow-2xs"
+                      ? "bg-surface text-foreground font-semibold border border-border"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  <CheckCircle2 className="w-3 h-3 text-primary" />
+                  <CheckCircle2 className="size-3.5 text-primary" />
                   <span>Judge Verdict</span>
                   {judgeResult && (
                     <span
                       className={cn(
-                        "px-1 py-0.2 rounded text-[10px] font-bold",
+                        "px-1.5 py-0.5 rounded text-[10px] font-bold",
                         judgeResult.verdict === "ACCEPTED"
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                          : "bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                          ? "bg-success-subtle text-success-text"
+                          : "bg-danger-subtle text-danger-text"
                       )}
                     >
                       {judgeResult.verdict}
@@ -720,72 +729,78 @@ export function LeetCodeWorkspace({
                 </button>
               </div>
 
-              <span className="text-[10px] font-mono text-muted-foreground hidden sm:inline">
-                Self-Hosted Execution
+              <span className="text-xs font-mono text-fg-subtle hidden sm:inline">
+                Sandbox Execution
               </span>
             </div>
 
             {/* Console Content Area */}
-            <div className="flex-1 overflow-y-auto p-3 text-xs">
+            <div className="flex-1 overflow-y-auto p-3.5 text-xs">
               {/* Tab 1: Test Cases */}
               {consoleTab === "cases" && (
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {testCases.map((tc) => (
                       <div key={tc.id} className="inline-flex items-center">
                         <button
+                          type="button"
                           onClick={() => setSelectedCaseId(tc.id)}
                           className={cn(
-                            "px-2.5 py-1 rounded-lg text-xs font-medium transition-all",
+                            "h-8 px-3 rounded-lg text-xs font-medium transition-ui cursor-pointer",
                             selectedCaseId === tc.id
-                              ? "bg-primary text-primary-foreground font-semibold shadow-2xs"
-                              : "bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground"
+                              ? "bg-primary text-primary-foreground font-semibold"
+                              : "bg-surface-muted hover:bg-surface-sunken text-muted-foreground hover:text-foreground"
                           )}
                         >
                           {tc.name}
                         </button>
                         {tc.isCustom && testCases.length > 1 && (
                           <button
+                            type="button"
                             onClick={() => deleteTestCase(tc.id)}
-                            className="ml-1 p-0.5 text-muted-foreground hover:text-rose-500 transition-colors"
+                            aria-label={`Delete ${tc.name}`}
+                            className="ml-1 inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:text-danger-text hover:bg-danger-subtle transition-ui cursor-pointer"
                           >
-                            <Trash2 className="w-3 h-3" />
+                            <Trash2 className="size-3.5" />
                           </button>
                         )}
                       </div>
                     ))}
                     <button
+                      type="button"
                       onClick={addCustomTestCase}
-                      className="px-2 py-1 rounded-lg text-xs border border-dashed border-border/80 text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                      className="h-8 px-2.5 rounded-lg text-xs border border-dashed border-border text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-ui cursor-pointer"
                     >
-                      <Plus className="w-3 h-3" />
+                      <Plus className="size-3.5" />
                       <span>Case</span>
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1">
-                        Input
+                      <label htmlFor="ws-input" className="text-xs font-semibold text-muted-foreground block mb-1">
+                        Input (stdin)
                       </label>
                       <textarea
+                        id="ws-input"
                         value={activeTestCase.input}
                         onChange={(e) => updateActiveTestCase("input", e.target.value)}
                         placeholder="Stdin inputs..."
                         rows={3}
-                        className="w-full rounded-lg border border-border/80 bg-background/80 p-2 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary shadow-2xs resize-none"
+                        className="w-full rounded-xl border border-border bg-surface p-2.5 font-mono text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1">
-                        Expected Output
+                      <label htmlFor="ws-expected" className="text-xs font-semibold text-muted-foreground block mb-1">
+                        Expected output
                       </label>
                       <textarea
+                        id="ws-expected"
                         value={activeTestCase.expectedOutput}
                         onChange={(e) => updateActiveTestCase("expectedOutput", e.target.value)}
                         placeholder="Expected stdout..."
                         rows={3}
-                        className="w-full rounded-lg border border-border/80 bg-background/80 p-2 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary shadow-2xs resize-none"
+                        className="w-full rounded-xl border border-border bg-surface p-2.5 font-mono text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"
                       />
                     </div>
                   </div>
@@ -794,53 +809,53 @@ export function LeetCodeWorkspace({
 
               {/* Tab 2: Run Result */}
               {consoleTab === "run_result" && (
-                <div className="space-y-2">
+                <div className="space-y-3">
                   {isRunning ? (
-                    <div className="py-6 flex flex-col items-center justify-center gap-2 text-muted-foreground animate-pulse">
-                      <Play className="w-5 h-5 animate-spin text-primary" />
-                      <span className="text-xs font-mono">Running code on self-hosted sandbox...</span>
+                    <div className="py-6 flex flex-col items-center justify-center gap-2 text-muted-foreground">
+                      <Play className="size-5 animate-spin text-primary" />
+                      <span className="text-xs font-mono">Running code in sandbox...</span>
                     </div>
                   ) : runResult ? (
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       <div
                         className={cn(
-                          "flex items-center justify-between p-2 rounded-lg border text-xs",
+                          "flex items-center justify-between p-2.5 rounded-xl border text-xs",
                           runResult.passed
-                            ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
-                            : "bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300"
+                            ? "bg-success-subtle border-success/30 text-success-text"
+                            : "bg-danger-subtle border-danger/30 text-danger-text"
                         )}
                       >
-                        <div className="flex items-center gap-1.5 font-bold">
+                        <div className="flex items-center gap-1.5 font-semibold">
                           {runResult.passed ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                            <CheckCircle2 className="size-4 text-success-text" />
                           ) : (
-                            <AlertTriangle className="w-4 h-4 text-amber-500" />
+                            <AlertTriangle className="size-4 text-warning-text" />
                           )}
                           <span>{runResult.passed ? "Passed" : "Wrong Answer"}</span>
                         </div>
-                        <div className="flex items-center gap-2 font-mono text-[11px]">
+                        <div className="flex items-center gap-2 font-mono text-xs tabular-nums">
                           <span>{runResult.exec.executionTimeMs}ms</span>
-                          <span className="text-muted-foreground/60">{runResult.exec.provider}</span>
+                          <span className="opacity-70">{runResult.exec.provider}</span>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
                         <div>
-                          <span className="text-[10px] text-muted-foreground block">YOUR OUTPUT</span>
-                          <pre className="p-2 rounded bg-background/80 border border-border/60 overflow-x-auto min-h-[45px]">
+                          <span className="text-xs text-muted-foreground block mb-1">Your output</span>
+                          <pre className="p-2.5 rounded-xl bg-surface-muted border border-border overflow-x-auto min-h-[48px]">
                             {runResult.exec.stdout || "(empty)"}
                           </pre>
                         </div>
                         <div>
-                          <span className="text-[10px] text-muted-foreground block">EXPECTED OUTPUT</span>
-                          <pre className="p-2 rounded bg-background/80 border border-border/60 overflow-x-auto min-h-[45px]">
+                          <span className="text-xs text-muted-foreground block mb-1">Expected output</span>
+                          <pre className="p-2.5 rounded-xl bg-surface-muted border border-border overflow-x-auto min-h-[48px]">
                             {runResult.testCase.expectedOutput || "(not set)"}
                           </pre>
                         </div>
                       </div>
 
                       {runResult.exec.stderr && (
-                        <div className="text-rose-500 font-mono text-[11px] p-2 rounded bg-rose-500/10">
+                        <div className="text-danger-text font-mono text-xs p-2.5 rounded-xl bg-danger-subtle border border-danger/25 whitespace-pre-wrap">
                           {runResult.exec.stderr}
                         </div>
                       )}
@@ -855,64 +870,64 @@ export function LeetCodeWorkspace({
 
               {/* Tab 3: Judge Submission */}
               {consoleTab === "judge_result" && (
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {isJudging ? (
-                    <div className="py-6 flex flex-col items-center justify-center gap-2 text-muted-foreground animate-pulse">
-                      <Send className="w-5 h-5 animate-spin text-primary" />
-                      <span className="text-xs font-mono">Judging against all authoritative test cases...</span>
+                    <div className="py-6 flex flex-col items-center justify-center gap-2 text-muted-foreground">
+                      <Send className="size-5 animate-spin text-primary" />
+                      <span className="text-xs font-mono">Judging against all test cases...</span>
                     </div>
                   ) : judgeResult ? (
                     <div className="space-y-3">
                       <div
                         className={cn(
-                          "p-2.5 rounded-xl border flex items-center justify-between",
+                          "p-3 rounded-xl border flex items-center justify-between",
                           judgeResult.verdict === "ACCEPTED"
-                            ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-200"
-                            : "bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-200"
+                            ? "bg-success-subtle border-success/30 text-success-text"
+                            : "bg-danger-subtle border-danger/30 text-danger-text"
                         )}
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                           {judgeResult.verdict === "ACCEPTED" ? (
-                            <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                            <CheckCircle2 className="size-5 text-success-text shrink-0" />
                           ) : (
-                            <XCircle className="w-5 h-5 text-rose-500" />
+                            <XCircle className="size-5 text-danger-text shrink-0" />
                           )}
                           <div>
                             <span className="font-bold text-sm block">
                               {judgeResult.verdict === "ACCEPTED" ? "Accepted" : judgeResult.verdict}
                             </span>
-                            <span className="text-[11px] text-muted-foreground">
+                            <span className="text-xs opacity-85 tabular-nums">
                               Passed {judgeResult.passedCount} / {judgeResult.totalCount} test cases
                             </span>
                           </div>
                         </div>
 
-                        <div className="font-mono text-xs">
+                        <div className="font-mono text-xs tabular-nums">
                           <span>{judgeResult.executionTimeMs} ms</span>
                         </div>
                       </div>
 
                       {/* Tests list */}
-                      <div className="grid grid-cols-1 gap-1.5 font-mono text-[11px]">
+                      <div className="grid grid-cols-1 gap-1.5 font-mono text-xs">
                         {judgeResult.results.map((tr) => (
                           <div
                             key={tr.testCaseId}
                             className={cn(
-                              "p-2 rounded-lg border flex items-center justify-between",
+                              "p-2.5 rounded-xl border flex items-center justify-between",
                               tr.passed
-                                ? "border-emerald-500/20 bg-emerald-500/5"
-                                : "border-rose-500/20 bg-rose-500/5"
+                                ? "border-success/25 bg-success-subtle/60"
+                                : "border-danger/25 bg-danger-subtle/60"
                             )}
                           >
-                            <span className="flex items-center gap-1.5 font-sans font-semibold">
+                            <span className="flex items-center gap-1.5 font-sans font-semibold text-foreground">
                               {tr.passed ? (
-                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                                <CheckCircle2 className="size-3.5 text-success-text" />
                               ) : (
-                                <XCircle className="w-3.5 h-3.5 text-rose-500" />
+                                <XCircle className="size-3.5 text-danger-text" />
                               )}
                               {tr.name}
                             </span>
-                            <span className="text-muted-foreground">{tr.executionTimeMs}ms</span>
+                            <span className="text-muted-foreground tabular-nums">{tr.executionTimeMs}ms</span>
                           </div>
                         ))}
                       </div>

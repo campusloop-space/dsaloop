@@ -3,10 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import MiniSearch from "minisearch";
-import { Search } from "lucide-react";
+import { Search, SearchX } from "lucide-react";
 import type { SearchDocument } from "@/lib/schema/types";
 import { DifficultyBadge } from "@/components/ui/badge";
-import { CuteCatEmpty, CuteCatSearch } from "@/components/ui/cute-illustrations";
 
 export function SearchClient() {
   const [query, setQuery] = useState("");
@@ -85,11 +84,11 @@ export function SearchClient() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search problems (e.g. Two Sum, Sliding Window, DP, Blind 75)…"
-            className="w-full rounded-2xl border border-border/80 bg-card pl-11 pr-4 py-3.5 text-sm font-medium shadow-2xs transition-all focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground"
+            className="h-12 w-full rounded-2xl border border-border bg-card pl-11 pr-4 text-sm font-medium transition-ui focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/25 placeholder:text-fg-subtle"
             autoFocus
           />
         </div>
-        <p className="mt-2 text-[11px] text-muted-foreground px-1">
+        <p className="mt-2 text-xs text-muted-foreground px-1">
           Fast client-side indexing across 3,000+ problems, company tags, and patterns.
         </p>
       </div>
@@ -102,30 +101,34 @@ export function SearchClient() {
       )}
 
       {error && (
-        <div className="rounded-2xl border border-destructive/20 bg-destructive/10 p-4 text-xs font-semibold text-destructive">
+        <div className="rounded-2xl border border-danger/25 bg-danger-subtle p-4 text-xs font-semibold text-danger-text">
           {error}
         </div>
       )}
 
       {!loading && !error && !query.trim() && (
-        <div className="rounded-3xl border border-border/60 bg-card/40 p-12 text-center flex flex-col items-center justify-center">
-          <CuteCatSearch size={90} />
+        <div className="rounded-2xl border border-border bg-surface-muted/40 p-12 text-center flex flex-col items-center justify-center">
+          <div className="flex size-12 items-center justify-center rounded-2xl bg-brand-subtle text-brand-text">
+            <Search className="size-6" />
+          </div>
           <p className="mt-4 font-heading text-base font-bold text-foreground">
-            Search anything in the DSA vault
+            Search the DSA vault
           </p>
-          <p className="mt-1 text-xs text-muted-foreground max-w-sm">
+          <p className="mt-1 text-sm text-muted-foreground max-w-sm">
             Type problem names, techniques, or companies like &ldquo;Google&rdquo; or &ldquo;Two Pointers&rdquo;.
           </p>
         </div>
       )}
 
       {!loading && !error && query.trim() && results.length === 0 && (
-        <div className="rounded-3xl border border-dashed border-border/80 bg-card/50 p-12 text-center flex flex-col items-center justify-center">
-          <CuteCatEmpty size={90} />
+        <div className="rounded-2xl border border-dashed border-border bg-surface-muted/40 p-12 text-center flex flex-col items-center justify-center">
+          <div className="flex size-12 items-center justify-center rounded-2xl bg-surface-muted text-muted-foreground">
+            <SearchX className="size-6" />
+          </div>
           <p className="mt-4 font-heading text-base font-bold text-foreground">
             No results found for &ldquo;{query}&rdquo;
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             Try searching for a simpler keyword, pattern name, or problem number.
           </p>
         </div>
@@ -136,7 +139,7 @@ export function SearchClient() {
           <li key={r.id}>
             <Link
               href={r.path}
-              className="block rounded-2xl border border-border/80 bg-card p-4 transition-all hover:border-border-strong hover:shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="block rounded-2xl border border-border bg-card p-4 transition-ui hover:border-border-strong hover:bg-surface-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div className="flex flex-wrap items-center gap-2">
                 {r.number != null && (

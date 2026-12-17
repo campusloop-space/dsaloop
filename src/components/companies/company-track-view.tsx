@@ -88,7 +88,7 @@ export function CompanyTrackView({ company }: CompanyTrackViewProps) {
   return (
     <div className="space-y-6">
       {/* Timeframe selector tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-border/60 pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-border pb-3">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -99,17 +99,17 @@ export function CompanyTrackView({ company }: CompanyTrackViewProps) {
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`inline-flex min-h-9 items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-ui cursor-pointer ${
                 isActive
-                  ? "bg-primary text-primary-foreground shadow-2xs scale-102"
-                  : "bg-muted/40 hover:bg-muted/70 text-muted-foreground hover:text-foreground"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-surface-muted hover:bg-surface-sunken text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Icon className={`size-3.5 ${isFire && !isActive ? "text-coral" : ""}`} />
+              <Icon className={`size-3.5 ${isFire && !isActive ? "text-warning-text" : ""}`} />
               <span>{tab.label}</span>
               <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                  isActive ? "bg-white/20 text-white" : "bg-card text-muted-foreground border border-border/40"
+                className={`text-xs px-2 py-0.5 rounded-full tabular-nums ${
+                  isActive ? "bg-white/20 text-white" : "bg-surface text-muted-foreground border border-border"
                 }`}
               >
                 {tab.count}
@@ -122,26 +122,27 @@ export function CompanyTrackView({ company }: CompanyTrackViewProps) {
       {/* Search and difficulty filter */}
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-fg-subtle" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search problems in this track..."
-            className="w-full h-9 pl-9 pr-3 rounded-xl border border-border/80 bg-card/60 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+            aria-label="Search problems in this track"
+            className="w-full h-10 pl-10 pr-3 rounded-xl border border-border bg-surface text-sm text-foreground placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           {["all", "easy", "medium", "hard"].map((diff) => (
             <button
               key={diff}
               type="button"
               onClick={() => setDifficultyFilter(diff)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
+              className={`min-h-9 px-3 py-1.5 rounded-full text-xs font-semibold capitalize transition-ui cursor-pointer ${
                 difficultyFilter === diff
-                  ? "bg-foreground text-background font-bold shadow-2xs"
-                  : "bg-muted/30 hover:bg-muted/60 text-muted-foreground"
+                  ? "bg-foreground text-background"
+                  : "bg-surface-muted hover:bg-surface-sunken text-muted-foreground hover:text-foreground"
               }`}
             >
               {diff}
@@ -152,16 +153,16 @@ export function CompanyTrackView({ company }: CompanyTrackViewProps) {
 
       {/* Problems Table */}
       {currentList.length === 0 ? (
-        <div className="py-12 text-center rounded-2xl border border-dashed border-border/70 p-6">
-          <p className="text-xs font-semibold text-muted-foreground">
+        <div className="py-12 text-center rounded-2xl border border-dashed border-border p-6">
+          <p className="text-sm font-semibold text-muted-foreground">
             No problems found for this filter.
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-border/80 bg-card/60 overflow-hidden shadow-2xs">
+        <div className="rounded-2xl border border-border bg-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/40 border-b border-border/60 text-muted-foreground font-bold">
+              <thead className="bg-surface-muted border-b border-border text-muted-foreground font-semibold">
                 <tr>
                   <th className="py-3 px-4 w-16">#</th>
                   <th className="py-3 px-4">Problem</th>
@@ -170,50 +171,50 @@ export function CompanyTrackView({ company }: CompanyTrackViewProps) {
                   <th className="py-3 px-4 w-24 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/40">
+              <tbody className="divide-y divide-border">
                 {currentList.map((prob) => {
                   const freq = Math.round(prob.frequency ?? 50);
 
                   return (
                     <tr
                       key={prob.slug}
-                      className="group hover:bg-muted/30 transition-colors"
+                      className="group hover:bg-surface-muted/60 transition-ui"
                     >
-                      <td className="py-3 px-4 font-mono text-muted-foreground">
+                      <td className="py-3.5 px-4 font-mono text-fg-subtle tabular-nums">
                         {prob.number ? `#${prob.number}` : "—"}
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         <Link
                           href={`/problems/${prob.slug}`}
-                          className="font-semibold text-foreground group-hover:text-primary transition-colors inline-flex items-center gap-1.5"
+                          className="text-sm font-semibold text-foreground group-hover:text-brand-text transition-ui inline-flex items-center gap-1.5"
                         >
                           <span>{prob.title}</span>
-                          <ArrowUpRight className="size-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <ArrowUpRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-ui" />
                         </Link>
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         <DifficultyBadge difficulty={prob.difficulty} />
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-16 h-1.5 rounded-full bg-muted/60 overflow-hidden">
+                          <div className="w-16 h-1.5 rounded-full bg-surface-muted overflow-hidden">
                             <div
                               className="h-full rounded-full bg-primary"
                               style={{ width: `${Math.min(100, freq)}%` }}
                             />
                           </div>
-                          <span className="font-mono text-[11px] font-bold text-muted-foreground">
+                          <span className="font-mono text-xs font-semibold text-muted-foreground tabular-nums">
                             {freq}%
                           </span>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3.5 px-4 text-right">
                         <Link
                           href={`/problems/${prob.slug}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-[11px] font-bold transition-colors"
+                          className="inline-flex min-h-8 items-center gap-1 px-3 py-1 rounded-full bg-brand-subtle hover:bg-brand-subtle-border text-brand-text text-xs font-semibold transition-ui"
                         >
                           <span>Solve</span>
-                          <ArrowUpRight className="size-2.5" />
+                          <ArrowUpRight className="size-3" />
                         </Link>
                       </td>
                     </tr>

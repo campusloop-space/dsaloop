@@ -58,13 +58,14 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
       {/* Search and Filters */}
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-fg-subtle" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search 180+ companies (Google, Meta, TCS, Citadel)..."
-            className="w-full h-10 pl-10 pr-4 rounded-xl border border-border/80 bg-card/60 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 shadow-2xs"
+            aria-label="Search companies"
+            className="w-full h-11 pl-10 pr-4 rounded-xl border border-border bg-surface text-sm text-foreground placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
 
@@ -73,10 +74,10 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-9 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-ui cursor-pointer tabular-nums ${
               filter === "all"
-                ? "bg-primary text-primary-foreground shadow-2xs"
-                : "bg-muted/40 hover:bg-muted/70 text-muted-foreground"
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface-muted hover:bg-surface-sunken text-muted-foreground hover:text-foreground"
             }`}
           >
             All ({companies.length})
@@ -84,22 +85,22 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
           <button
             type="button"
             onClick={() => setFilter("recent")}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1 transition-colors cursor-pointer ${
+            className={`min-h-9 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition-ui cursor-pointer ${
               filter === "recent"
-                ? "bg-primary text-primary-foreground shadow-2xs"
-                : "bg-muted/40 hover:bg-muted/70 text-muted-foreground"
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface-muted hover:bg-surface-sunken text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Flame className="size-3 text-coral" />
+            <Flame className="size-3.5" />
             <span>Past 30 Days</span>
           </button>
           <button
             type="button"
             onClick={() => setFilter("faang")}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-9 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-ui cursor-pointer ${
               filter === "faang"
-                ? "bg-primary text-primary-foreground shadow-2xs"
-                : "bg-muted/40 hover:bg-muted/70 text-muted-foreground"
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface-muted hover:bg-surface-sunken text-muted-foreground hover:text-foreground"
             }`}
           >
             Big Tech / FAANG
@@ -107,10 +108,10 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
           <button
             type="button"
             onClick={() => setFilter("fintech")}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-9 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-ui cursor-pointer ${
               filter === "fintech"
-                ? "bg-primary text-primary-foreground shadow-2xs"
-                : "bg-muted/40 hover:bg-muted/70 text-muted-foreground"
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface-muted hover:bg-surface-sunken text-muted-foreground hover:text-foreground"
             }`}
           >
             Fintech &amp; Quant
@@ -118,10 +119,10 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
           <button
             type="button"
             onClick={() => setFilter("india")}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-9 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-ui cursor-pointer ${
               filter === "india"
-                ? "bg-primary text-primary-foreground shadow-2xs"
-                : "bg-muted/40 hover:bg-muted/70 text-muted-foreground"
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface-muted hover:bg-surface-sunken text-muted-foreground hover:text-foreground"
             }`}
           >
             Indian Tech &amp; Placement
@@ -131,7 +132,7 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
 
       {/* Grid of Companies */}
       {filtered.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl border border-dashed border-border/70 p-8">
+        <div className="py-16 text-center rounded-2xl border border-dashed border-border p-8">
           <p className="text-sm font-semibold text-muted-foreground">
             No companies matching &quot;{search}&quot;.
           </p>
@@ -141,7 +142,7 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
               setSearch("");
               setFilter("all");
             }}
-            className="mt-3 text-xs font-bold text-primary hover:underline cursor-pointer"
+            className="mt-3 text-xs font-semibold text-brand-text hover:underline cursor-pointer"
           >
             Clear filters
           </button>
@@ -156,28 +157,28 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
               <Link
                 key={company.slug}
                 href={`/companies/${company.slug}`}
-                className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-card/70 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
+                className="group relative flex flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-ui hover:border-border-strong"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="size-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center font-heading font-black text-sm text-primary group-hover:scale-105 transition-transform shadow-2xs">
+                    <div className="flex items-center gap-3">
+                      <div className="size-10 rounded-xl bg-brand-subtle flex items-center justify-center font-heading font-bold text-sm text-brand-text shrink-0">
                         {initial}
                       </div>
                       <div>
-                        <h2 className="font-heading font-bold text-base text-foreground group-hover:text-primary transition-colors flex items-center gap-1">
+                        <h2 className="font-heading font-bold text-base text-foreground group-hover:text-brand-text transition-ui flex items-center gap-1">
                           <span>{company.name}</span>
-                          <ArrowUpRight className="size-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <ArrowUpRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-ui" />
                         </h2>
-                        <span className="text-[11px] font-bold text-primary">
+                        <span className="text-xs font-medium text-brand-text tabular-nums">
                           {company.problemCount} questions
                         </span>
                       </div>
                     </div>
 
                     {hasRecent && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-coral/10 text-coral border border-coral/20">
-                        <Flame className="size-2.5" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-warning-subtle text-warning-text tabular-nums shrink-0">
+                        <Flame className="size-3" />
                         {company.timeframeCounts?.thirtyDays} recent
                       </span>
                     )}
@@ -188,24 +189,24 @@ export function CompanyDirectory({ companies }: { companies: CompanyIndexItem[] 
                   </p>
                 </div>
 
-                {/* Difficulty distribution pill */}
+                {/* Difficulty distribution */}
                 {company.difficultyBreakdown && (
-                  <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-[11px]">
-                    <div className="flex items-center gap-2 font-mono text-[10px]">
-                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs tabular-nums">
+                    <div className="flex items-center gap-2 font-mono text-xs">
+                      <span className="text-easy font-semibold">
                         {company.difficultyBreakdown.easy} Easy
                       </span>
-                      <span className="text-muted-foreground/40">•</span>
-                      <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                      <span className="text-border" aria-hidden>·</span>
+                      <span className="text-medium font-semibold">
                         {company.difficultyBreakdown.medium} Med
                       </span>
-                      <span className="text-muted-foreground/40">•</span>
-                      <span className="text-coral font-semibold">
+                      <span className="text-border" aria-hidden>·</span>
+                      <span className="text-hard font-semibold">
                         {company.difficultyBreakdown.hard} Hard
                       </span>
                     </div>
 
-                    <span className="text-[10px] text-muted-foreground font-semibold group-hover:text-foreground transition-colors">
+                    <span className="text-xs text-muted-foreground font-medium group-hover:text-foreground transition-ui">
                       View Track &rarr;
                     </span>
                   </div>

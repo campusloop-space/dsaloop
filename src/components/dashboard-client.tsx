@@ -38,53 +38,53 @@ export function DashboardClient() {
 
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 tabular-nums">
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground uppercase">Streak</p>
-            <p className="mt-1 text-3xl font-bold">{state.streak.current} days</p>
+            <p className="text-xs font-medium text-muted-foreground">Streak</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold">{state.streak.current} days</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground uppercase">Solved</p>
-            <p className="mt-1 text-3xl font-bold">{solved}</p>
+            <p className="text-xs font-medium text-muted-foreground">Solved</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold">{solved}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground uppercase">Attempted</p>
-            <p className="mt-1 text-3xl font-bold">{attempted}</p>
+            <p className="text-xs font-medium text-muted-foreground">Attempted</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold">{attempted}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground uppercase">Needs Review</p>
-            <p className="mt-1 text-3xl font-bold">{review}</p>
+            <p className="text-xs font-medium text-muted-foreground">Needs Review</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold">{review}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground uppercase">Time Spent</p>
-            <p className="mt-1 text-3xl font-bold">{formatTime(totalTime)}</p>
+            <p className="text-xs font-medium text-muted-foreground">Time Spent</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold">{formatTime(totalTime)}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground uppercase">With Notes</p>
-            <p className="mt-1 text-3xl font-bold">{noted}</p>
+            <p className="text-xs font-medium text-muted-foreground">With Notes</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold">{noted}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground uppercase">Tagged</p>
-            <p className="mt-1 text-3xl font-bold">{tagged}</p>
+            <p className="text-xs font-medium text-muted-foreground">Tagged</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold">{tagged}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground uppercase">Bookmarks</p>
-            <p className="mt-1 text-3xl font-bold">{state.bookmarks.length}</p>
+            <p className="text-xs font-medium text-muted-foreground">Bookmarks</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold">{state.bookmarks.length}</p>
           </CardContent>
         </Card>
       </div>

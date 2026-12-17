@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useMemo, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   Play,
@@ -16,11 +17,7 @@ import {
   AlertTriangle,
   XCircle,
   Share2,
-  Sparkles,
-  ChevronLeft,
   Trash2,
-  Maximize2,
-  Minimize2,
   Code2,
 } from "lucide-react";
 import { CodeEditor } from "./code-editor";
@@ -30,7 +27,6 @@ import {
   type LanguageDefinition,
 } from "@/lib/compiler/languages";
 import { executeCode, type ExecutionResult } from "@/lib/compiler/execute";
-import { Watermark } from "@/components/ui/watermark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CampusLoopUserButton } from "@/components/auth/campusloop-user-button";
 import { cn } from "@/lib/utils/cn";
@@ -195,30 +191,34 @@ export function FullscreenCompiler({
   return (
     <div className="h-screen w-screen flex flex-col bg-background text-foreground select-none overflow-hidden">
       {/* Top Navbar */}
-      <header className="h-12 border-b border-border/70 bg-card/80 px-3 sm:px-4 flex items-center justify-between gap-2.5 shrink-0 backdrop-blur-md z-20">
+      <header className="h-14 border-b border-border bg-surface px-3 sm:px-5 flex items-center justify-between gap-2.5 shrink-0 z-20">
         {/* Left: Brand & Language Picker */}
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           <Link
             href="/"
-            className="group flex items-center gap-1.5 shrink-0"
+            className="inline-flex items-center gap-2 shrink-0 transition-ui hover:opacity-90"
             title="DSALoop Home"
           >
-            <div className="size-6.5 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary transition-all group-hover:scale-105">
-              <Sparkles className="size-3 text-primary" />
-            </div>
-            <span className="font-heading font-black text-sm tracking-tight text-foreground hidden sm:inline">
-              DSA<span className="text-primary font-black">Loop</span>
+            <Image
+              src="/campusloop-icon.svg"
+              alt=""
+              width={24}
+              height={24}
+              className="size-6 shrink-0"
+            />
+            <span className="font-heading font-extrabold text-sm tracking-tight text-foreground hidden sm:inline">
+              DSA<span className="text-primary">Loop</span>
             </span>
           </Link>
 
-          <span className="text-muted-foreground/40 hidden sm:inline">|</span>
+          <span className="text-border hidden sm:inline" aria-hidden>/</span>
 
           {/* Language Selector */}
           <div className="relative">
             <select
               value={selectedLang.id}
               onChange={(e) => handleLanguageChange(e.target.value)}
-              className="h-7.5 pl-2.5 pr-7 rounded-lg border border-border bg-card text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer transition-all shadow-2xs appearance-none"
+              className="h-9 pl-3 pr-8 rounded-full border border-border bg-surface text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer transition-ui appearance-none"
               aria-label="Select Programming Language"
             >
               {SUPPORTED_LANGUAGES.map((lang) => (
@@ -227,118 +227,123 @@ export function FullscreenCompiler({
                 </option>
               ))}
             </select>
-            <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-muted-foreground text-[10px]">
+            <div className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-muted-foreground text-[10px]">
               ▼
             </div>
           </div>
 
           <Link
             href="/problems"
-            className="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+            className="hidden md:inline-flex h-9 items-center gap-1.5 px-3 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-surface-muted transition-ui"
           >
-            <Code2 className="size-3" />
+            <Code2 className="size-3.5" />
             <span>Problems</span>
           </Link>
         </div>
 
         {/* Center: Action Buttons */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={handleRun}
             disabled={isRunning}
-            className="h-7.5 px-3.5 rounded-lg bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold inline-flex items-center gap-1.5 shadow-2xs transition-all disabled:opacity-50 active:scale-95 cursor-pointer"
+            className="h-9 px-4 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold inline-flex items-center gap-1.5 transition-ui press-scale disabled:opacity-50 cursor-pointer"
             title="Run code (Ctrl+Enter)"
           >
-            <Play className={cn("size-3 fill-current", isRunning && "animate-spin")} />
+            <Play className={cn("size-3.5 fill-current", isRunning && "animate-spin")} />
             <span>{isRunning ? "Running..." : "Run"}</span>
-            <kbd className="hidden lg:inline text-[9px] px-1 py-0.2 rounded bg-black/20 text-white/80 font-mono">
+            <kbd className="hidden lg:inline text-[10px] px-1.5 py-0.5 rounded bg-black/20 text-white/90 font-mono">
               Ctrl+↵
             </kbd>
           </button>
 
           <button
+            type="button"
             onClick={handleReset}
             disabled={isRunning}
-            className="h-7.5 px-2.5 rounded-lg border border-border bg-card hover:bg-muted text-xs font-semibold text-muted-foreground hover:text-foreground transition-all shadow-2xs cursor-pointer inline-flex items-center gap-1"
+            className="h-9 px-3 rounded-full border border-border bg-surface hover:bg-surface-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-ui cursor-pointer inline-flex items-center gap-1.5"
             title="Reset to starter boilerplate"
           >
-            <RotateCcw className="size-3" />
+            <RotateCcw className="size-3.5" />
             <span className="hidden sm:inline">Reset</span>
           </button>
 
           <button
+            type="button"
             onClick={handleClear}
             disabled={isRunning}
-            className="h-7.5 px-2 rounded-lg border border-border bg-card hover:bg-muted text-xs font-semibold text-muted-foreground hover:text-foreground transition-all shadow-2xs cursor-pointer hidden sm:inline-flex items-center gap-1"
+            className="size-9 rounded-full border border-border bg-surface hover:bg-surface-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-ui cursor-pointer hidden sm:inline-flex items-center justify-center"
             title="Clear editor code"
+            aria-label="Clear editor code"
           >
-            <Trash2 className="size-3" />
+            <Trash2 className="size-3.5" />
           </button>
         </div>
 
         {/* Right: Tools & Theme */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
+            type="button"
             onClick={copyCode}
-            className="h-7.5 px-2.5 rounded-lg border border-border bg-card hover:bg-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-colors shadow-2xs cursor-pointer hidden md:inline-flex items-center gap-1"
+            className="h-9 px-3 rounded-full border border-border bg-surface hover:bg-surface-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-ui cursor-pointer hidden md:inline-flex items-center gap-1.5"
             title="Copy source code"
           >
-            {copiedCode ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
-            <span className="text-[11px]">{copiedCode ? "Copied" : "Copy"}</span>
+            {copiedCode ? <Check className="size-3.5 text-success-text" /> : <Copy className="size-3.5" />}
+            <span>{copiedCode ? "Copied" : "Copy"}</span>
           </button>
 
           <button
+            type="button"
             onClick={copyShareUrl}
-            className="h-7.5 px-2.5 rounded-lg border border-border bg-card hover:bg-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-colors shadow-2xs cursor-pointer hidden lg:inline-flex items-center gap-1"
+            className="h-9 px-3 rounded-full border border-border bg-surface hover:bg-surface-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-ui cursor-pointer hidden lg:inline-flex items-center gap-1.5"
             title="Share compiler URL"
           >
-            {copiedShare ? <Check className="size-3 text-emerald-500" /> : <Share2 className="size-3" />}
-            <span className="text-[11px]">{copiedShare ? "Copied" : "Share"}</span>
+            {copiedShare ? <Check className="size-3.5 text-success-text" /> : <Share2 className="size-3.5" />}
+            <span>{copiedShare ? "Copied" : "Share"}</span>
           </button>
 
           <ThemeToggle />
 
           <CampusLoopUserButton variant="compact" />
-
-          <div className="hidden xl:block">
-            <Watermark variant="pill" />
-          </div>
         </div>
       </header>
 
       {/* Mobile Tab Selector */}
-      <div className="flex md:hidden border-b border-border/60 bg-muted/30 px-2 py-1 text-xs shrink-0">
+      <div className="flex md:hidden border-b border-border bg-surface-muted px-2 py-1.5 gap-1 text-xs shrink-0">
         <button
+          type="button"
           onClick={() => setMobileTab("code")}
           className={cn(
-            "flex-1 py-1.5 text-center font-semibold rounded-lg transition-all",
-            mobileTab === "code" ? "bg-card text-foreground shadow-2xs" : "text-muted-foreground"
+            "flex-1 min-h-10 py-2 text-center font-semibold rounded-lg transition-ui cursor-pointer",
+            mobileTab === "code" ? "bg-surface text-foreground border border-border" : "text-muted-foreground"
           )}
         >
           Code Editor
         </button>
         <button
+          type="button"
           onClick={() => setMobileTab("console")}
           className={cn(
-            "flex-1 py-1.5 text-center font-semibold rounded-lg transition-all flex items-center justify-center gap-1",
-            mobileTab === "console" ? "bg-card text-foreground shadow-2xs" : "text-muted-foreground"
+            "flex-1 min-h-10 py-2 text-center font-semibold rounded-lg transition-ui flex items-center justify-center gap-1.5 cursor-pointer",
+            mobileTab === "console" ? "bg-surface text-foreground border border-border" : "text-muted-foreground"
           )}
         >
           <span>Output</span>
           {result && (
             <span
               className={cn(
-                "size-1.5 rounded-full",
-                result.status === "success" ? "bg-emerald-500" : "bg-red-500"
+                "size-2 rounded-full",
+                result.status === "success" ? "bg-success" : "bg-danger"
               )}
             />
           )}
         </button>
         <button
+          type="button"
           onClick={() => setMobileTab("stdin")}
           className={cn(
-            "flex-1 py-1.5 text-center font-semibold rounded-lg transition-all",
-            mobileTab === "stdin" ? "bg-card text-foreground shadow-2xs" : "text-muted-foreground"
+            "flex-1 min-h-10 py-2 text-center font-semibold rounded-lg transition-ui cursor-pointer",
+            mobileTab === "stdin" ? "bg-surface text-foreground border border-border" : "text-muted-foreground"
           )}
         >
           Stdin
@@ -346,25 +351,25 @@ export function FullscreenCompiler({
       </div>
 
       {/* Main Split Body */}
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border/70 overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border overflow-hidden">
         {/* Left: CodeMirror Editor */}
         <div
           className={cn(
-            "flex flex-col h-[calc(100vh-48px)] overflow-hidden bg-card/20",
+            "flex flex-col flex-1 md:h-[calc(100vh-3.5rem)] overflow-hidden bg-surface",
             mobileTab !== "code" && "hidden md:flex"
           )}
         >
           {/* Editor Sub-header */}
-          <div className="flex items-center justify-between border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs text-muted-foreground shrink-0">
+          <div className="flex items-center justify-between border-b border-border bg-surface-muted px-3 py-2 text-xs text-muted-foreground shrink-0">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] font-semibold text-foreground">
+              <span className="font-mono text-xs font-semibold text-foreground">
                 main{selectedLang.extension}
               </span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-muted text-muted-foreground">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-surface border border-border text-muted-foreground">
                 {selectedLang.name}
               </span>
             </div>
-            <span className="text-[10px] text-muted-foreground/80 hidden sm:inline">
+            <span className="text-xs text-fg-subtle hidden sm:inline">
               Autosaved locally
             </span>
           </div>
@@ -375,7 +380,7 @@ export function FullscreenCompiler({
               value={code}
               onChange={handleCodeChange}
               language={selectedLang.id}
-              className="h-full w-full"
+              className="h-full w-full rounded-none border-none"
             />
           </div>
         </div>
@@ -383,22 +388,23 @@ export function FullscreenCompiler({
         {/* Right: Terminal & Stdin Panel */}
         <div
           className={cn(
-            "flex flex-col h-[calc(100vh-48px)] overflow-hidden bg-card/40",
+            "flex flex-col flex-1 md:h-[calc(100vh-3.5rem)] overflow-hidden bg-surface",
             mobileTab === "code" && "hidden md:flex"
           )}
         >
           {/* Panel Tabs Header */}
-          <div className="flex items-center justify-between border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs shrink-0">
+          <div className="flex items-center justify-between border-b border-border bg-surface-muted px-3 py-2 text-xs shrink-0">
             <div className="flex items-center gap-1">
               <button
+                type="button"
                 onClick={() => {
                   setActiveRightTab("output");
                   setMobileTab("console");
                 }}
                 className={cn(
-                  "px-3 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer",
+                  "h-8 px-3 rounded-lg font-medium transition-ui flex items-center gap-1.5 cursor-pointer",
                   activeRightTab === "output"
-                    ? "bg-card text-foreground font-semibold shadow-2xs border border-border/60"
+                    ? "bg-surface text-foreground font-semibold border border-border"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -407,27 +413,28 @@ export function FullscreenCompiler({
                 {result && (
                   <span
                     className={cn(
-                      "size-1.5 rounded-full",
-                      result.status === "success" ? "bg-emerald-500" : "bg-red-500"
+                      "size-2 rounded-full",
+                      result.status === "success" ? "bg-success" : "bg-danger"
                     )}
                   />
                 )}
               </button>
 
               <button
+                type="button"
                 onClick={() => {
                   setActiveRightTab("stdin");
                   setMobileTab("stdin");
                 }}
                 className={cn(
-                  "px-3 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer",
+                  "h-8 px-3 rounded-lg font-medium transition-ui flex items-center gap-1.5 cursor-pointer",
                   activeRightTab === "stdin"
-                    ? "bg-card text-foreground font-semibold shadow-2xs border border-border/60"
+                    ? "bg-surface text-foreground font-semibold border border-border"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 <FileText className="size-3.5" />
-                <span>Standard Input (stdin)</span>
+                <span>Standard Input</span>
                 {stdin.trim() && (
                   <span className="size-1.5 rounded-full bg-primary" />
                 )}
@@ -436,14 +443,15 @@ export function FullscreenCompiler({
 
             {activeRightTab === "output" && result && (
               <button
+                type="button"
                 onClick={copyOutput}
-                className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer transition-ui"
                 title="Copy terminal output"
               >
                 {copiedOutput ? (
-                  <Check className="size-3 text-emerald-500" />
+                  <Check className="size-3.5 text-success-text" />
                 ) : (
-                  <Copy className="size-3" />
+                  <Copy className="size-3.5" />
                 )}
                 <span>{copiedOutput ? "Copied" : "Copy"}</span>
               </button>
@@ -451,32 +459,32 @@ export function FullscreenCompiler({
           </div>
 
           {/* Panel Body */}
-          <div className="flex-1 overflow-auto p-3 sm:p-4 font-mono text-xs">
+          <div className="flex-1 overflow-auto p-3.5 sm:p-4 font-mono text-xs">
             {activeRightTab === "output" ? (
               <div className="h-full flex flex-col space-y-3">
                 {/* Benchmark Metrics Bar */}
                 {result && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-card border border-border/70 text-[11px]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-surface-muted border border-border text-xs">
                     <div className="flex items-center gap-2">
                       {result.status === "success" ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
+                        <span className="inline-flex items-center gap-1.5 text-success-text font-semibold">
                           <CheckCircle2 className="size-3.5" />
-                          <span>Exit 0 • Finished</span>
+                          <span>Exit 0 · Finished</span>
                         </span>
                       ) : result.status === "compile_error" ? (
-                        <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-bold">
+                        <span className="inline-flex items-center gap-1.5 text-warning-text font-semibold">
                           <AlertTriangle className="size-3.5" />
                           <span>Compile Error</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-red-500 font-bold">
+                        <span className="inline-flex items-center gap-1.5 text-danger-text font-semibold">
                           <XCircle className="size-3.5" />
                           <span>Runtime Error</span>
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3 text-muted-foreground">
+                    <div className="flex items-center gap-3 text-muted-foreground tabular-nums">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="size-3" />
                         <span>{result.executionTimeMs} ms</span>
@@ -487,7 +495,7 @@ export function FullscreenCompiler({
                           <span>{(result.memoryKb / 1024).toFixed(1)} MB</span>
                         </span>
                       )}
-                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-muted text-muted-foreground">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-surface border border-border text-muted-foreground">
                         {result.provider}
                       </span>
                     </div>
@@ -495,36 +503,36 @@ export function FullscreenCompiler({
                 )}
 
                 {/* Terminal Screen */}
-                <div className="flex-1 min-h-[220px] rounded-xl bg-zinc-950 text-zinc-100 p-3.5 font-mono text-xs overflow-auto border border-zinc-800 shadow-inner">
+                <div className="flex-1 min-h-[220px] rounded-xl bg-code-bg text-[#f5f3fa] p-4 font-mono text-xs overflow-auto border border-border">
                   {isRunning ? (
-                    <div className="flex items-center gap-2 text-zinc-400 py-4">
-                      <div className="size-3 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                    <div className="flex items-center gap-2 text-[#cbc6d9] py-4">
+                      <div className="size-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                       <span>Compiling and executing code...</span>
                     </div>
                   ) : result ? (
                     <div className="space-y-2 whitespace-pre-wrap leading-relaxed">
                       {result.stdout && (
-                        <div className="text-zinc-100">{result.stdout}</div>
+                        <div className="text-[#f5f3fa]">{result.stdout}</div>
                       )}
                       {result.stderr && (
-                        <div className="text-red-400">{result.stderr}</div>
+                        <div className="text-[#ff7a85]">{result.stderr}</div>
                       )}
                       {!result.stdout && !result.stderr && (
-                        <div className="text-zinc-500 italic">
+                        <div className="text-[#a7a1ba] italic">
                           (Process completed with no output)
                         </div>
                       )}
                     </div>
                   ) : (
-                    <div className="text-zinc-500 space-y-1.5 py-6 text-center sm:text-left">
-                      <p className="font-semibold text-zinc-400">
+                    <div className="text-[#a7a1ba] space-y-1.5 py-6 text-center sm:text-left">
+                      <p className="font-semibold text-[#f5f3fa]">
                         Ready to run {selectedLang.name}.
                       </p>
-                      <p className="text-[11px]">
+                      <p>
                         Click <strong>Run</strong> or press <strong>Ctrl+Enter</strong> to execute your code.
                       </p>
-                      <p className="text-[11px] text-zinc-600">
-                        DSALoop sub-50ms self-hosted execution sandbox with Wandbox fallback.
+                      <p className="text-[#6c6780]">
+                        DSALoop execution sandbox with stdin support.
                       </p>
                     </div>
                   )}
@@ -533,19 +541,21 @@ export function FullscreenCompiler({
             ) : (
               <div className="h-full flex flex-col space-y-2">
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>Standard Input (stdin) passed to program:</span>
+                  <label htmlFor="fullscreen-stdin">Standard input (stdin)</label>
                   <button
+                    type="button"
                     onClick={() => setStdin(selectedLang.sampleStdin)}
-                    className="text-[11px] text-primary hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-brand-text hover:underline cursor-pointer"
                   >
                     Load Sample Input
                   </button>
                 </div>
                 <textarea
+                  id="fullscreen-stdin"
                   value={stdin}
                   onChange={(e) => setStdin(e.target.value)}
                   placeholder="Enter input here (each line will be fed to stdin)..."
-                  className="flex-1 w-full min-h-[200px] p-3 rounded-xl border border-border bg-card font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none shadow-inner"
+                  className="flex-1 w-full min-h-[200px] p-3.5 rounded-xl border border-border bg-surface font-mono text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"
                 />
               </div>
             )}

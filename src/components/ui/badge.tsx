@@ -10,14 +10,14 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-normal border transition-colors leading-normal",
-        variant === "default" && "bg-primary/10 text-primary border-primary/20",
-        variant === "secondary" && "bg-secondary text-primary border-primary-soft-border",
-        variant === "easy" && "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
-        variant === "medium" && "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25",
-        variant === "hard" && "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/25",
-        variant === "outline" && "border-border/80 bg-card/60 text-muted-foreground",
-        variant === "muted" && "bg-muted/80 text-muted-foreground border-border/40",
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-normal border transition-ui leading-normal tabular-nums",
+        variant === "default" && "bg-brand-subtle text-brand-text border-brand-subtle-border",
+        variant === "secondary" && "bg-secondary text-foreground border-border",
+        variant === "easy" && "bg-easy-bg text-easy border-easy/25",
+        variant === "medium" && "bg-medium-bg text-medium border-medium/25",
+        variant === "hard" && "bg-hard-bg text-hard border-hard/25",
+        variant === "outline" && "border-border bg-card text-muted-foreground",
+        variant === "muted" && "bg-muted text-muted-foreground border-border",
         className
       )}
       {...props}

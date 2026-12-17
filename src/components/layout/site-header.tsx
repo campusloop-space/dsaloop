@@ -1,18 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { CuteSparkle } from "@/components/ui/cute-illustrations";
 import { PWAInstallButton } from "@/components/pwa-install-button";
 import { CampusLoopUserButton } from "@/components/auth/campusloop-user-button";
 import { cn } from "@/lib/utils";
 
-// Minimal, essential navigation
 const NAV_LINKS = [
   { href: "/problems", label: "Problems" },
+  { href: "/patterns", label: "Patterns" },
+  { href: "/companies", label: "Companies" },
+  { href: "/roadmaps", label: "Roadmaps" },
   { href: "/online-compiler", label: "Compiler" },
 ];
 
@@ -20,29 +22,39 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   return (
-    <div className="sticky top-2 z-50 px-3 sm:px-6 max-w-5xl mx-auto w-full select-none">
-      <header className="flex h-12 items-center justify-between px-3 sm:px-4 rounded-full border border-border/80 bg-background/90 dark:bg-background/85 backdrop-blur-xl shadow-2xs transition-all">
-        {/* Brand Logo */}
+    <header className="sticky top-0 z-40 border-b border-border bg-surface select-none">
+      <div className="container flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="group flex items-center gap-2 shrink-0"
+          className="inline-flex min-h-10 items-center gap-2.5 shrink-0 transition-ui hover:opacity-90"
           aria-label="DSALoop home"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="flex size-7 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 text-primary transition-all duration-300 group-hover:scale-105 shadow-2xs">
-            <CuteSparkle className="size-3.5 text-primary" />
-          </div>
-          <span className="font-heading text-base font-black tracking-tight text-foreground">
-            DSA<span className="text-primary font-black">Loop</span>
+          <Image
+            src="/campusloop-icon.svg"
+            alt=""
+            width={28}
+            height={28}
+            className="size-7 shrink-0"
+            priority
+          />
+          <span className="font-heading text-lg font-extrabold tracking-tight text-foreground">
+            DSA<span className="text-primary">Loop</span>
           </span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-1 bg-muted/40 p-0.5 rounded-full border border-border/40"
-        >
+        {/* Desktop Navigation */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
           {NAV_LINKS.map((item) => {
             const isActive =
               item.href === "/"
@@ -54,10 +66,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer",
+                  "inline-flex min-h-10 items-center px-3.5 py-2 rounded-full text-sm font-medium transition-ui",
                   isActive
-                    ? "bg-card text-foreground font-bold shadow-2xs border border-border/60"
-                    : "text-muted-foreground hover:text-foreground hover:bg-card/50"
+                    ? "bg-brand-subtle text-brand-text font-semibold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 )}
               >
                 {item.label}
@@ -67,64 +79,72 @@ export function SiteHeader() {
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <Link
             href="/search"
             aria-label="Search problems, topics, roadmaps"
-            title="Search (Press /)"
-            className="flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
+            title="Search"
+            className="inline-flex size-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-ui"
           >
             <Search className="size-4" />
           </Link>
 
           <ThemeToggle />
 
-          <CampusLoopUserButton variant="header" />
+          <div className="hidden sm:block">
+            <CampusLoopUserButton variant="header" />
+          </div>
 
-          {/* Mobile hamburger */}
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
-            className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted/60 text-muted-foreground hover:text-foreground md:hidden transition-colors cursor-pointer ml-1"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-surface-muted text-foreground hover:bg-surface-sunken md:hidden transition-ui cursor-pointer"
             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
-      </header>
+      </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="mt-2 p-3 rounded-2xl border border-border/80 bg-card/95 backdrop-blur-2xl shadow-md md:hidden space-y-2 animate-in fade-in-0 zoom-in-95">
-          <nav className="flex flex-col gap-1">
-            <div className="pb-2 border-b border-border/50 flex justify-center">
-              <CampusLoopUserButton variant="header" />
-            </div>
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-3 py-2 rounded-xl text-xs font-semibold text-foreground hover:bg-muted/50 transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div className="border-t border-border bg-surface px-4 py-4 md:hidden">
+          <nav aria-label="Mobile navigation" className="container px-0 flex flex-col gap-1">
+            {NAV_LINKS.map((item) => {
+              const isActive =
+                pathname === item.href || pathname?.startsWith(item.href + "/");
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-sm font-medium transition-ui",
+                    isActive
+                      ? "bg-brand-subtle text-brand-text font-semibold"
+                      : "text-foreground hover:bg-muted"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <Link
               href="/search"
               onClick={() => setMobileOpen(false)}
-              className="px-3 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors flex items-center justify-between"
+              className="flex min-h-11 items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-ui"
             >
               <span>Search Problems</span>
-              <Search className="size-3.5" />
+              <Search className="size-4" />
             </Link>
-            <div className="pt-2 border-t border-border/50 flex items-center justify-between px-1">
-              <PWAInstallButton variant="footer" className="w-full justify-center" />
+            <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2">
+              <CampusLoopUserButton variant="header" />
+              <PWAInstallButton variant="footer" />
             </div>
           </nav>
         </div>
       )}
-    </div>
+    </header>
   );
 }

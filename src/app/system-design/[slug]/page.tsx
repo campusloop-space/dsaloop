@@ -9,7 +9,6 @@ import {
 import { buildMetadata } from "@/lib/seo/metadata";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { MarkdownBody } from "@/components/markdown-body";
-import { Watermark } from "@/components/ui/watermark";
 
 export const dynamicParams = false;
 
@@ -60,28 +59,24 @@ export default async function SystemDesignChapterPage({
       />
 
       {/* Chapter header */}
-      <header className="mt-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-heading font-black text-xs px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20 text-primary">
-              Chapter {String(chapter.chapterNumber).padStart(2, "0")}
+      <header className="mt-6 mb-8 space-y-4">
+        <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums">
+          <span className="font-mono font-semibold px-2.5 py-1 rounded-full bg-brand-subtle text-brand-text">
+            Chapter {String(chapter.chapterNumber).padStart(2, "0")}
+          </span>
+          <span className="inline-flex items-center gap-1 text-muted-foreground px-2.5 py-1 rounded-full bg-surface-muted border border-border">
+            <Clock className="size-3" />
+            {chapter.readTimeMinutes} min read
+          </span>
+          {chapter.imagesCount > 0 && (
+            <span className="inline-flex items-center gap-1 text-muted-foreground px-2.5 py-1 rounded-full bg-surface-muted border border-border">
+              <ImageIcon className="size-3" />
+              {chapter.imagesCount} diagrams
             </span>
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground px-2 py-0.5 rounded-md bg-muted/50 border border-border/40">
-              <Clock className="size-3" />
-              {chapter.readTimeMinutes} min read
-            </span>
-            {chapter.imagesCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground px-2 py-0.5 rounded-md bg-muted/50 border border-border/40">
-                <ImageIcon className="size-3" />
-                {chapter.imagesCount} diagrams
-              </span>
-            )}
-          </div>
-
-          <Watermark variant="pill" />
+          )}
         </div>
 
-        <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
+        <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
           {chapter.title}
         </h1>
 
@@ -93,16 +88,13 @@ export default async function SystemDesignChapterPage({
           {chapter.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs font-semibold px-2.5 py-1 rounded-full bg-muted/50 text-muted-foreground border border-border/60"
+              className="text-xs font-medium px-2.5 py-1 rounded-full bg-surface-muted text-muted-foreground border border-border"
             >
               {tag}
             </span>
           ))}
         </div>
       </header>
-
-      {/* Watermark Banner */}
-      <Watermark variant="banner" className="mt-6 mb-8" />
 
       {/* Content & Sidebar Grid */}
       <div className="grid lg:grid-cols-[1fr_260px] gap-10">
@@ -111,20 +103,20 @@ export default async function SystemDesignChapterPage({
 
           {/* Navigation between chapters */}
           <nav
-            className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-6"
+            className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border pt-6"
             aria-label="Chapter navigation"
           >
             {chapter.prevChapter ? (
               <Link
                 href={`/system-design/${chapter.prevChapter.slug}`}
-                className="group flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors self-start"
+                className="group flex items-center gap-2.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-ui self-start"
               >
-                <div className="size-8 rounded-full bg-muted/60 flex items-center justify-center group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+                <div className="size-9 rounded-full bg-surface-muted flex items-center justify-center group-hover:bg-brand-subtle group-hover:text-brand-text transition-ui">
                   <ChevronLeft className="size-4" />
                 </div>
                 <div className="text-left">
-                  <span className="block text-[10px] uppercase font-bold text-muted-foreground">Previous Chapter</span>
-                  <span className="font-heading font-bold text-foreground group-hover:text-primary transition-colors">
+                  <span className="block text-xs font-medium text-fg-subtle">Previous Chapter</span>
+                  <span className="font-heading font-bold text-foreground group-hover:text-brand-text transition-ui">
                     {chapter.prevChapter.title}
                   </span>
                 </div>
@@ -136,15 +128,15 @@ export default async function SystemDesignChapterPage({
             {chapter.nextChapter ? (
               <Link
                 href={`/system-design/${chapter.nextChapter.slug}`}
-                className="group flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors self-end"
+                className="group flex items-center gap-2.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-ui self-end"
               >
                 <div className="text-right">
-                  <span className="block text-[10px] uppercase font-bold text-muted-foreground">Next Chapter</span>
-                  <span className="font-heading font-bold text-foreground group-hover:text-primary transition-colors">
+                  <span className="block text-xs font-medium text-fg-subtle">Next Chapter</span>
+                  <span className="font-heading font-bold text-foreground group-hover:text-brand-text transition-ui">
                     {chapter.nextChapter.title}
                   </span>
                 </div>
-                <div className="size-8 rounded-full bg-muted/60 flex items-center justify-center group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+                <div className="size-9 rounded-full bg-surface-muted flex items-center justify-center group-hover:bg-brand-subtle group-hover:text-brand-text transition-ui">
                   <ChevronRight className="size-4" />
                 </div>
               </Link>
@@ -152,16 +144,13 @@ export default async function SystemDesignChapterPage({
               <div />
             )}
           </nav>
-
-          {/* Watermark Card at Bottom */}
-          <Watermark variant="card" className="mt-10" />
         </article>
 
         {/* Sticky Table of Contents Sidebar */}
         <aside className="hidden lg:block">
-          <div className="sticky top-24 space-y-6">
-            <div className="rounded-2xl border border-border/80 bg-card/60 p-4 shadow-2xs backdrop-blur-sm">
-              <div className="flex items-center gap-2 mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <div className="sticky top-24 space-y-4">
+            <div className="rounded-2xl border border-border bg-card p-4">
+              <div className="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 <BookOpen className="size-3.5 text-primary" />
                 <span>On This Page</span>
               </div>
@@ -175,7 +164,7 @@ export default async function SystemDesignChapterPage({
                     >
                       <a
                         href={`#${item.id}`}
-                        className="hover:text-primary transition-colors block py-0.5 line-clamp-1"
+                        className="hover:text-brand-text transition-ui block py-0.5 line-clamp-1"
                       >
                         {item.title}
                       </a>
@@ -185,15 +174,11 @@ export default async function SystemDesignChapterPage({
               ) : (
                 <p className="text-xs text-muted-foreground">Architecture deep dive</p>
               )}
-
-              <div className="mt-4 pt-3 border-t border-border/40">
-                <Watermark variant="inline" />
-              </div>
             </div>
 
             <Link
               href="/system-design"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted/70 px-4 py-2.5 text-xs font-bold text-foreground transition-colors"
+              className="inline-flex w-full min-h-10 items-center justify-center gap-1.5 rounded-full border border-border bg-surface-muted hover:bg-surface-sunken px-4 py-2 text-xs font-semibold text-foreground transition-ui"
             >
               <BookOpen className="size-3.5" />
               <span>All 28 Chapters</span>

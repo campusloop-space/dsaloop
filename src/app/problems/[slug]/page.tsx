@@ -19,7 +19,6 @@ import { StudyPanel } from "@/components/problem/study-panel";
 import { MarkdownBody } from "@/components/markdown-body";
 import { markdownToHtml } from "@/lib/markdown";
 import { ProblemList } from "@/components/problem/problem-list";
-import { Watermark } from "@/components/ui/watermark";
 
 export const dynamicParams = false;
 
@@ -88,12 +87,11 @@ export default async function ProblemPage({
           <header className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm text-muted-foreground tabular-nums">#{problem.number}</span>
+                <span className="text-sm text-fg-subtle font-mono tabular-nums">#{problem.number}</span>
                 <DifficultyBadge difficulty={problem.difficulty} />
                 {problem.premium && <Badge variant="muted">Premium on LC</Badge>}
                 <Badge variant="outline">~{problem.estimatedMinutes} min</Badge>
               </div>
-              <Watermark variant="pill" />
             </div>
             <h1 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
               {problem.title}
@@ -132,12 +130,9 @@ export default async function ProblemPage({
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href={`/problems/${problem.slug}/practice`}
-                className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-bold shadow-2xs transition-all active:scale-95"
+                className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold transition-ui press-scale"
               >
                 <span>Practice in IDE</span>
-                <span className="px-1.5 py-0.5 rounded-full text-[9px] bg-white/20 uppercase tracking-wider font-extrabold">
-                  Beta
-                </span>
               </Link>
               <BookmarkButton slug={problem.slug} />
               {problem.languages.map((lang) => (
@@ -186,7 +181,7 @@ export default async function ProblemPage({
 
           <section id="revision" className="mt-10 scroll-mt-24">
             <h2 className="font-heading text-xl font-bold tracking-tight text-foreground mb-3">Revision notes</h2>
-            <p className="text-sm leading-relaxed rounded-2xl border border-border/80 bg-card p-5 text-foreground shadow-2xs">
+            <p className="text-sm leading-relaxed rounded-2xl border border-border bg-card p-5 text-foreground">
               {problem.revisionNotes}
             </p>
           </section>
@@ -197,7 +192,7 @@ export default async function ProblemPage({
               {problem.faqs.map((f) => (
                 <details
                   key={f.question}
-                  className="rounded-2xl border border-border/80 bg-card p-4 group shadow-2xs transition-all hover:border-border-strong"
+                  className="rounded-2xl border border-border bg-card p-4 group transition-ui hover:border-border-strong"
                 >
                   <summary className="font-heading font-semibold text-foreground text-sm cursor-pointer list-none flex justify-between items-center gap-2">
                     {f.question}
@@ -217,8 +212,6 @@ export default async function ProblemPage({
               <ProblemList problems={related} />
             </section>
           )}
-
-          <Watermark variant="card" className="mt-12" />
 
           <nav
             className="mt-12 flex justify-between gap-4 border-t border-border pt-6 text-sm"
@@ -246,17 +239,16 @@ export default async function ProblemPage({
           <StudyPanel slug={problem.slug} title={problem.title} />
           <nav
             aria-label="Table of contents"
-            className="rounded-2xl border border-border/80 bg-card p-4 shadow-2xs hidden lg:block"
+            className="rounded-2xl border border-border bg-card p-4 hidden lg:block"
           >
-            <p className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">On this page</p>
+            <p className="font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">On this page</p>
             <ul className="space-y-1.5 text-sm">
               <li>
                 <Link
                   href={`/problems/${problem.slug}/practice`}
-                  className="text-primary hover:underline font-semibold flex items-center justify-between"
+                  className="text-brand-text hover:underline font-semibold flex items-center justify-between"
                 >
                   <span>Practice in IDE</span>
-                  <span className="text-[10px] uppercase font-bold px-1 rounded bg-primary/10">Beta</span>
                 </Link>
               </li>
               <li>

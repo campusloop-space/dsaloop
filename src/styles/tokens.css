@@ -1,0 +1,216 @@
+/*
+ * CampusLoop DSALoop — Design System v4 Tokens
+ * Three layers: primitives -> semantic -> component.
+ * Mirrors the canonical CampusLoop Design System (Loop Violet, Ink, Paper, Night).
+ */
+
+/* ───────────────────────── 1. Primitives ───────────────────────── */
+:root {
+  /* Ink neutrals */
+  --n-0: #ffffff;
+  --n-25: #fcfbff;
+  --n-50: #f5f3fa;
+  --n-100: #ebe8f3;
+  --n-200: #e2deec;
+  --n-300: #cbc6d9;
+  --n-400: #a7a1ba;
+  --n-500: #6c6780;
+  --n-600: #57526a;
+  --n-700: #3d384d;
+  --n-800: #2a2439;
+  --n-850: #211b30;
+  --n-900: #15131d;
+  --n-925: #120e1f;
+  --n-950: #0d0a17;
+
+  /* Loop Violet — the single action colour */
+  --b-50: #f2edff;
+  --b-100: #e4daff;
+  --b-200: #d0c0ff;
+  --b-300: #b8a2ff;
+  --b-400: #9474ff;
+  --b-450: #7650fa;
+  --b-500: #6b3df5;
+  --b-600: #5a2be0;
+  --b-700: #4a20bd;
+  --b-800: #3a1a91;
+  --b-900: #24164f;
+
+  /* Mint — accepted & Easy difficulty */
+  --g-100: #ddf8ec;
+  --g-300: #6ee9b5;
+  --g-400: #3ddc97;
+  --g-600: #0b7a55;
+  --g-700: #0a6e4d;
+  --g-900: #0e3a2a;
+
+  /* Status — Medium warnings and Hard/Error danger */
+  --r-100: #ffe5e8;
+  --r-400: #ff7a85;
+  --r-700: #b81d31;
+  --r-900: #4a1219;
+  --o-100: #fff0d9;
+  --o-400: #ffb547;
+  --o-700: #a84f05;
+  --o-900: #452c08;
+}
+
+/* ───────────────────────── 2. Semantic (light, day) ───────────────────────── */
+:root {
+  --bg: var(--n-0);
+  --surface: var(--n-0);
+  --surface-muted: var(--n-50);
+  --surface-raised: var(--n-0);
+  --surface-sunken: var(--n-100);
+
+  --fg: var(--n-900);
+  --fg-muted: var(--n-600);
+  --fg-subtle: var(--n-500);
+
+  --border: var(--n-200);
+  --border-strong: var(--n-300);
+
+  --brand: var(--b-500);
+  --brand-hover: var(--b-600);
+  --brand-fg: var(--n-0);
+  --brand-text: var(--b-600);
+  --brand-subtle: var(--b-50);
+  --brand-subtle-border: var(--b-200);
+
+  --success: var(--g-600);
+  --success-fg: var(--n-0);
+  --success-text: var(--g-700);
+  --success-subtle: var(--g-100);
+
+  --danger: var(--r-700);
+  --danger-fg: var(--n-0);
+  --danger-text: var(--r-700);
+  --danger-subtle: var(--r-100);
+
+  --warning: var(--o-700);
+  --warning-fg: var(--n-0);
+  --warning-text: var(--o-700);
+  --warning-subtle: var(--o-100);
+
+  /* Compatibility aliases for Shadcn/existing DSA utilities */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--fg);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--fg-muted);
+  --primary: var(--brand);
+  --primary-hover: var(--brand-hover);
+  --primary-foreground: var(--brand-fg);
+  --primary-soft: var(--brand-subtle);
+  --primary-soft-border: var(--brand-subtle-border);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--fg);
+  --accent: var(--brand-subtle);
+  --accent-foreground: var(--brand-text);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-fg);
+  --input: var(--border);
+  --ring: var(--brand);
+
+  --easy: var(--g-700);
+  --easy-bg: var(--g-100);
+  --medium: var(--o-700);
+  --medium-bg: var(--o-100);
+  --hard: var(--r-700);
+  --hard-bg: var(--r-100);
+
+  --code-bg: var(--n-900);
+  --overlay: rgb(21 19 29 / 0.55);
+  --selection: color-mix(in srgb, var(--b-500) 24%, transparent);
+  --caret: var(--b-500);
+  --scrollbar-thumb: var(--n-300);
+  --scrollbar-thumb-hover: var(--n-400);
+
+  /* Typography */
+  --font-body: var(--font-figtree), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --tracking-display: -0.02em;
+  --tracking-normal: 0;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+  --radius: 0.75rem;
+
+  /* Depth — offset + real blur; surface carries hairline border OR shadow, never both */
+  --shadow-xs: 0 1px 2px 0 rgb(21 19 29 / 0.06);
+  --shadow-sm: 0 2px 8px -2px rgb(21 19 29 / 0.1), 0 1px 2px 0 rgb(21 19 29 / 0.05);
+  --shadow-lg: 0 16px 36px -12px rgb(21 19 29 / 0.24), 0 4px 10px -4px rgb(21 19 29 / 0.1);
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}
+
+/* ───────────────────────── 2b. Semantic (dark, night) ───────────────────────── */
+.dark {
+  --bg: var(--n-950);
+  --surface: var(--n-925);
+  --surface-muted: var(--n-850);
+  --surface-raised: var(--n-850);
+  --surface-sunken: var(--n-950);
+
+  --fg: var(--n-50);
+  --fg-muted: var(--n-300);
+  --fg-subtle: var(--n-400);
+
+  --border: var(--n-800);
+  --border-strong: var(--n-700);
+
+  --brand: var(--b-450);
+  --brand-hover: var(--b-500);
+  --brand-fg: var(--n-0);
+  --brand-text: var(--b-300);
+  --brand-subtle: var(--b-900);
+  --brand-subtle-border: var(--b-800);
+
+  --success: var(--g-400);
+  --success-fg: var(--n-900);
+  --success-text: var(--g-300);
+  --success-subtle: var(--g-900);
+
+  --danger: var(--r-400);
+  --danger-fg: var(--n-900);
+  --danger-text: var(--r-400);
+  --danger-subtle: var(--r-900);
+
+  --warning: var(--o-400);
+  --warning-fg: var(--n-900);
+  --warning-text: var(--o-400);
+  --warning-subtle: var(--o-900);
+
+  --easy: var(--g-300);
+  --easy-bg: var(--g-900);
+  --medium: var(--o-400);
+  --medium-bg: var(--o-900);
+  --hard: var(--r-400);
+  --hard-bg: var(--r-900);
+
+  --code-bg: var(--n-950);
+  --ring: var(--b-400);
+  --overlay: rgb(5 3 12 / 0.72);
+  --selection: color-mix(in srgb, var(--b-400) 38%, transparent);
+  --caret: var(--b-300);
+  --scrollbar-thumb: var(--n-700);
+  --scrollbar-thumb-hover: var(--n-500);
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 0.5), 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 16px 36px -12px rgb(0 0 0 / 0.7), 0 4px 10px -4px rgb(0 0 0 / 0.4);
+
+  color-scheme: dark;
+}

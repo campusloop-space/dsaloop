@@ -47,14 +47,24 @@ export function PWAInstallButton({
       setDeferredPrompt(null);
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowGuideModal(false);
+      }
+    };
+    if (showGuideModal) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
 
     return () => {
+      window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
       window.removeEventListener("appinstalled", handleAppInstalled);
     };
-  }, []);
+  }, [showGuideModal]);
 
   const handleInstallClick = async () => {
     if (deferredPrompt) {
@@ -72,8 +82,8 @@ export function PWAInstallButton({
 
   if (isInstalled) {
     return (
-      <div className={cn("inline-flex items-center gap-1.5 text-[11px] text-muted-foreground", className)}>
-        <Check className="size-3.5 text-emerald-500" />
+      <div className={cn("inline-flex items-center gap-1.5 text-xs text-muted-foreground", className)}>
+        <Check className="size-3.5 text-success-text" />
         <span>DSALoop Installed</span>
       </div>
     );
@@ -86,12 +96,12 @@ export function PWAInstallButton({
           type="button"
           onClick={handleInstallClick}
           className={cn(
-            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-foreground bg-muted/50 hover:bg-muted border border-border/60 hover:border-primary/40 transition-all cursor-pointer shadow-2xs group",
+            "inline-flex min-h-9 items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-foreground bg-muted hover:bg-surface-sunken border border-border hover:border-border-strong transition-ui cursor-pointer",
             className
           )}
           title="Install DSALoop as a desktop or mobile application"
         >
-          <Smartphone className="size-3.5 text-primary group-hover:scale-110 transition-transform" />
+          <Smartphone className="size-3.5 text-primary" />
           <span>Install App</span>
         </button>
       ) : variant === "minimal" ? (
@@ -99,7 +109,7 @@ export function PWAInstallButton({
           type="button"
           onClick={handleInstallClick}
           className={cn(
-            "p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer",
+            "inline-flex size-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-ui cursor-pointer",
             className
           )}
           title="Install App"
@@ -111,7 +121,7 @@ export function PWAInstallButton({
           type="button"
           onClick={handleInstallClick}
           className={cn(
-            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-foreground bg-card hover:bg-muted/70 border border-border shadow-2xs transition-all cursor-pointer",
+            "inline-flex min-h-9 items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-foreground bg-card hover:bg-muted border border-border transition-ui cursor-pointer",
             className
           )}
         >
@@ -125,29 +135,30 @@ export function PWAInstallButton({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in-0"
+          aria-labelledby="pwa-install-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay"
           onClick={() => setShowGuideModal(false)}
         >
           <div
-            className="relative w-full max-w-sm rounded-2xl border border-border bg-card p-5 text-foreground shadow-xl animate-in zoom-in-95"
+            className="relative w-full max-w-sm rounded-2xl bg-surface-raised p-6 text-foreground shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setShowGuideModal(false)}
-              className="absolute top-4 right-4 p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 cursor-pointer"
+              className="absolute top-3.5 right-3.5 inline-flex size-9 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-ui cursor-pointer"
               aria-label="Close"
             >
               <X className="size-4" />
             </button>
 
-            <div className="flex items-center gap-2.5 mb-3">
-              <div className="size-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="size-10 rounded-xl bg-brand-subtle flex items-center justify-center text-brand-text shrink-0">
                 <Smartphone className="size-5" />
               </div>
               <div>
-                <h3 className="font-heading text-sm font-bold">Install DSALoop</h3>
-                <p className="text-[11px] text-muted-foreground">Add to Home Screen or Desktop</p>
+                <h3 id="pwa-install-title" className="font-heading text-base font-bold">Install DSALoop</h3>
+                <p className="text-xs text-muted-foreground">Add to Home Screen or Desktop</p>
               </div>
             </div>
 

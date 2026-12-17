@@ -69,17 +69,18 @@ export function CodeTabs({
   }
 
   return (
-    <div className="w-full min-w-0 max-w-full rounded-2xl border border-border/80 overflow-hidden bg-code-bg text-slate-100 shadow-2xs">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/30 px-3 py-2">
+    <div className="w-full min-w-0 max-w-full rounded-2xl border border-border overflow-hidden bg-code-bg text-[#f5f3fa]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.04] px-3 py-2">
         <div className="flex flex-wrap gap-1" role="group" aria-label="Language">
           {langs.map((lang) => (
             <button
+              type="button"
               key={lang}
               className={cn(
-                "rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors",
+                "rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-ui cursor-pointer",
                 active === lang
-                  ? "bg-white/20 text-white shadow-2xs"
-                  : "text-slate-400 hover:text-white hover:bg-white/5"
+                  ? "bg-white/15 text-white"
+                  : "text-[#a7a1ba] hover:text-white hover:bg-white/5"
               )}
               onClick={() => setActive(lang)}
             >

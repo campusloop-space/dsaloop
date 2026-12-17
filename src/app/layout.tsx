@@ -1,6 +1,38 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
+
+const bricolage = localFont({
+  src: "./fonts/bricolage-latin.woff2",
+  variable: "--font-bricolage",
+  display: "swap",
+  weight: "200 800",
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
+});
+
+const figtree = localFont({
+  src: "./fonts/figtree-latin.woff2",
+  variable: "--font-figtree",
+  display: "swap",
+  weight: "300 900",
+});
+
+const devanagari = localFont({
+  src: "./fonts/noto-devanagari.woff2",
+  variable: "--font-devanagari",
+  display: "swap",
+  weight: "400 700",
+  preload: false,
+});
+
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  variable: "--font-mono-custom",
+  display: "swap",
+  weight: "400 500",
+  preload: false,
+});
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteShell } from "@/components/layout/site-shell";
 import { defaultMetadata } from "@/lib/seo/metadata";
@@ -14,8 +46,8 @@ import { siteConfig } from "@/lib/config";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFF9F2" },
-    { media: "(prefers-color-scheme: dark)", color: "#141211" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0A17" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -62,8 +94,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${figtree.variable} ${devanagari.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="font-sans antialiased min-h-screen bg-background text-foreground">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>
           <JsonLd data={organizationJsonLd()} />
           <JsonLd data={websiteJsonLd()} />

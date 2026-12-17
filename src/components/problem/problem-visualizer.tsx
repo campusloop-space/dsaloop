@@ -226,15 +226,15 @@ function TwoSumVisualizer() {
             const isMatch = step.found && (i === step.index || step.mapBefore[step.complement] === i);
             return (
               <div key={i} className="flex flex-col items-center">
-                <span className="text-[10px] text-muted-foreground font-mono mb-1">i={i}</span>
+                <span className="text-xs text-muted-foreground font-mono mb-1 tabular-nums">i={i}</span>
                 <div
                   className={cn(
-                    "w-12 h-12 flex items-center justify-center rounded-lg border text-sm font-semibold transition-all duration-300 shadow-sm",
+                    "w-12 h-12 flex items-center justify-center rounded-xl border text-sm font-semibold tabular-nums transition-ui",
                     isMatch
-                      ? "bg-emerald-500/10 border-emerald-500 text-emerald-600 dark:text-emerald-400 scale-105"
+                      ? "bg-success-subtle border-success text-success-text"
                       : isCurrent
-                      ? "bg-primary/10 border-primary text-primary ring-2 ring-primary/20 scale-105"
-                      : "bg-muted/50 border-border text-foreground"
+                      ? "bg-brand-subtle border-brand text-brand-text ring-2 ring-ring/25"
+                      : "bg-surface-muted border-border text-foreground"
                   )}
                 >
                   {num}
@@ -248,12 +248,12 @@ function TwoSumVisualizer() {
       {/* Grid: Map state & Math block */}
       <div className="mt-8 grid md:grid-cols-2 gap-6">
         {/* Hash Map Display */}
-        <div className="rounded-xl border border-border bg-muted/20 p-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+        <div className="rounded-xl border border-border bg-surface-muted/40 p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
             Hash Map State (value → index)
           </p>
           {Object.keys(step.mapBefore).length === 0 ? (
-            <div className="text-sm text-muted-foreground italic h-24 flex items-center justify-center border border-dashed border-border rounded-lg bg-card/50">
+            <div className="text-sm text-muted-foreground italic h-24 flex items-center justify-center border border-dashed border-border rounded-lg bg-card">
               Empty map {}
             </div>
           ) : (
@@ -264,9 +264,9 @@ function TwoSumVisualizer() {
                   <div
                     key={k}
                     className={cn(
-                      "flex items-center justify-between text-xs px-2.5 py-1.5 rounded border font-mono transition-all duration-300",
+                      "flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg border font-mono tabular-nums transition-ui",
                       isMatch
-                        ? "bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-400 font-bold"
+                        ? "bg-success-subtle border-success text-success-text font-bold"
                         : "bg-card border-border text-muted-foreground"
                     )}
                   >
@@ -280,27 +280,27 @@ function TwoSumVisualizer() {
         </div>
 
         {/* Math & Computation Block */}
-        <div className="rounded-xl border border-border bg-muted/20 p-4 flex flex-col justify-between">
+        <div className="rounded-xl border border-border bg-surface-muted/40 p-4 flex flex-col justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
               Computation (target = {target})
             </p>
             {step.index !== -1 ? (
-              <div className="space-y-2 text-xs font-mono">
-                <div className="flex justify-between items-center bg-card border border-border px-3 py-1.5 rounded">
+              <div className="space-y-2 text-xs font-mono tabular-nums">
+                <div className="flex justify-between items-center bg-card border border-border px-3 py-1.5 rounded-lg">
                   <span className="text-muted-foreground">Current Element:</span>
                   <span className="font-bold text-foreground">nums[{step.index}] = {step.val}</span>
                 </div>
-                <div className="flex justify-between items-center bg-card border border-border px-3 py-1.5 rounded">
+                <div className="flex justify-between items-center bg-card border border-border px-3 py-1.5 rounded-lg">
                   <span className="text-muted-foreground">Complement:</span>
-                  <span className="font-bold text-primary">{target} - {step.val} = {step.complement}</span>
+                  <span className="font-bold text-brand-text">{target} - {step.val} = {step.complement}</span>
                 </div>
-                <div className="flex justify-between items-center bg-card border border-border px-3 py-1.5 rounded">
+                <div className="flex justify-between items-center bg-card border border-border px-3 py-1.5 rounded-lg">
                   <span className="text-muted-foreground">Map Check:</span>
                   <span
                     className={cn(
                       "font-bold",
-                      step.found ? "text-emerald-500" : "text-amber-500"
+                      step.found ? "text-success-text" : "text-warning-text"
                     )}
                   >
                     map.has({step.complement}) ? {step.found ? "YES" : "NO"}

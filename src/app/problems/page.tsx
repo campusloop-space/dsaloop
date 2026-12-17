@@ -6,7 +6,6 @@ import { ProblemList } from "@/components/problem/problem-list";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { ProblemPagination } from "@/components/problem/problem-pagination";
-import { CuteSparkle } from "@/components/ui/cute-illustrations";
 
 export const metadata: Metadata = buildMetadata({
   title: "LeetCode & DSA Problems — Patterns, Roadmaps & Solutions | DSALoop",
@@ -24,23 +23,19 @@ export default function ProblemsPage() {
     <div className="container py-10 md:py-12">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Problems", path: "/problems" }]} />
 
-      <header className="mt-5 max-w-3xl">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card px-3 py-1 text-xs font-semibold text-muted-foreground shadow-2xs">
-          <CuteSparkle className="size-3.5 text-primary" />
-          <span>Curated Problem Vault</span>
-        </div>
-        <h1 className="mt-3 font-heading text-3xl sm:text-4xl font-black tracking-tight text-foreground">
+      <header className="mt-6 max-w-3xl">
+        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
           Problems
         </h1>
         <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
-          {problems.length.toLocaleString()} problems organized for pattern mastery instead of endless memorization. Select any problem to inspect the algorithmic intuition, solution code, and complexity notes.
+          <span className="tabular-nums font-medium text-foreground">{problems.length.toLocaleString()}</span> problems organized for pattern mastery instead of rote memorization. Open any problem to inspect its algorithmic intuition, reference code, and sandbox runner.
         </p>
       </header>
 
       <div className="mt-7 flex flex-wrap gap-2">
         <Link
           href="/search"
-          className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3.5 py-1.5 text-xs font-semibold shadow-2xs hover:border-border-strong hover:shadow-sm transition-all"
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground hover:border-border-strong hover:bg-surface-muted transition-ui"
         >
           <Search className="size-3.5 text-muted-foreground" />
           <span>Search problems</span>
@@ -55,10 +50,10 @@ export default function ProblemsPage() {
           <Link
             key={href}
             href={href}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:border-border-strong hover:text-foreground transition-all"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-surface-muted px-3.5 py-2 text-xs font-medium text-muted-foreground hover:border-border-strong hover:text-foreground transition-ui"
           >
             <span>{label}</span>
-            <ArrowRight className="size-3 text-muted-foreground" />
+            <ArrowRight className="size-3 text-fg-subtle" />
           </Link>
         ))}
       </div>

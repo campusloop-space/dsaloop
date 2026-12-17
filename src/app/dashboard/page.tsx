@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { DashboardClient } from "@/components/dashboard-client";
-import { CuteSparkle } from "@/components/ui/cute-illustrations";
 
 export const metadata: Metadata = buildMetadata(
   {
@@ -24,16 +23,12 @@ export default function DashboardPage() {
     <div className="container py-10 md:py-12">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Progress", path: "/dashboard" }]} />
 
-      <header className="mt-5 max-w-2xl">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card px-3 py-1 text-xs font-semibold text-muted-foreground shadow-2xs">
-          <CuteSparkle className="size-3.5 text-primary" />
-          <span>Local Device Storage</span>
-        </div>
-        <h1 className="mt-3 font-heading text-3xl sm:text-4xl font-black tracking-tight text-foreground">
+      <header className="mt-6 max-w-2xl">
+        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
           Your Progress &amp; Vault
         </h1>
         <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
-          Your study state is persisted securely in your local browser storage. Solved problems, active streaks, notes, and review items stay lightweight, zero-login, and always available.
+          Your study state is saved locally in browser storage—solved problems, streaks, notes, and review queues stay lightweight without requiring an account.
         </p>
       </header>
 

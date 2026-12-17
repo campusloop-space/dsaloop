@@ -117,10 +117,10 @@ function TabsTrigger({ className, value, children, ...props }: TabsTriggerProps)
       data-state={isActive ? "active" : "inactive"}
       onClick={() => onValueChange(value)}
       className={cn(
-        "relative inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold whitespace-nowrap transition-all outline-none",
+        "relative inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold whitespace-nowrap transition-ui outline-none cursor-pointer",
         isActive
-          ? "bg-card text-foreground shadow-2xs border border-border/60"
-          : "text-muted-foreground hover:text-foreground hover:bg-muted/40",
+          ? "bg-card text-foreground border border-border"
+          : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
         className
       )}
       {...props}

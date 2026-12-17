@@ -9,7 +9,6 @@ import {
   getBlogIndex,
   getSystemDesignIndex,
 } from "@/lib/data/problems";
-import { Watermark } from "@/components/ui/watermark";
 
 export const metadata: Metadata = buildMetadata({
   title: "HTML Sitemap | DSALoop by CampusLoop",
@@ -28,10 +27,7 @@ export default function HtmlSitemapPage() {
 
   return (
     <div className="container py-10 max-w-6xl">
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">Sitemap</h1>
-        <Watermark variant="pill" />
-      </div>
+      <h1 className="text-3xl font-extrabold font-heading tracking-tight">Sitemap</h1>
       <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
         <section>
           <h2 className="font-bold mb-2">Core Tracks</h2>

@@ -10,14 +10,14 @@ const getMountedSnapshot = () => true;
 const getServerMountedSnapshot = () => false;
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     emptySubscribe,
     getMountedSnapshot,
     getServerMountedSnapshot
   );
 
-  const isDark = mounted ? theme === "dark" : true;
+  const isDark = mounted ? resolvedTheme === "dark" : false;
 
   return (
     <Button

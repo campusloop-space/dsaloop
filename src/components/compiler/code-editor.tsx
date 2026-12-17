@@ -24,37 +24,37 @@ interface CodeEditorProps {
   className?: string;
 }
 
-// CampusLoop Light & Dark Themes for CodeMirror 6
+// CampusLoop Light & Dark Themes for CodeMirror 6 (Design System v4)
 const campusLoopLightTheme = EditorView.theme(
   {
     "&": {
-      color: "#221E1B",
+      color: "#15131D",
       backgroundColor: "#FFFFFF",
       fontSize: "13.5px",
       lineHeight: "1.65",
       fontFamily: "var(--font-mono-custom, monospace)",
     },
     ".cm-content": {
-      caretColor: "#BD4B2A",
+      caretColor: "#6B3DF5",
     },
     "&.cm-focused .cm-cursor": {
-      borderLeftColor: "#BD4B2A",
+      borderLeftColor: "#6B3DF5",
     },
     "&.cm-focused .cm-selectionBackground, ::selection": {
-      backgroundColor: "#FEC7BE55",
+      backgroundColor: "#E4DAFF77",
     },
     ".cm-gutters": {
-      backgroundColor: "#FAF4EC",
-      color: "#8C8376",
-      borderRight: "1px solid #E8DCD0",
+      backgroundColor: "#F5F3FA",
+      color: "#6C6780",
+      borderRight: "1px solid #E2DEEC",
     },
     ".cm-activeLine": {
-      backgroundColor: "#FDF6EE",
+      backgroundColor: "#F5F3FA80",
     },
     ".cm-activeLineGutter": {
-      backgroundColor: "#F4ECE2",
-      color: "#BD4B2A",
-      fontWeight: "bold",
+      backgroundColor: "#EBE8F3",
+      color: "#6B3DF5",
+      fontWeight: "600",
     },
   },
   { dark: false }
@@ -63,33 +63,33 @@ const campusLoopLightTheme = EditorView.theme(
 const campusLoopDarkTheme = EditorView.theme(
   {
     "&": {
-      color: "#F6EFE6",
-      backgroundColor: "#161312",
+      color: "#F5F3FA",
+      backgroundColor: "#0D0A17",
       fontSize: "13.5px",
       lineHeight: "1.65",
       fontFamily: "var(--font-mono-custom, monospace)",
     },
     ".cm-content": {
-      caretColor: "#FF804E",
+      caretColor: "#9474FF",
     },
     "&.cm-focused .cm-cursor": {
-      borderLeftColor: "#FF804E",
+      borderLeftColor: "#9474FF",
     },
     "&.cm-focused .cm-selectionBackground, ::selection": {
-      backgroundColor: "#42282277",
+      backgroundColor: "#24164F99",
     },
     ".cm-gutters": {
-      backgroundColor: "#1A1715",
-      color: "#857A6E",
-      borderRight: "1px solid #2F2825",
+      backgroundColor: "#120E1F",
+      color: "#A7A1BA",
+      borderRight: "1px solid #2A2439",
     },
     ".cm-activeLine": {
-      backgroundColor: "#201B19",
+      backgroundColor: "#211B3080",
     },
     ".cm-activeLineGutter": {
-      backgroundColor: "#27211E",
-      color: "#FF804E",
-      fontWeight: "bold",
+      backgroundColor: "#211B30",
+      color: "#B8A2FF",
+      fontWeight: "600",
     },
   },
   { dark: true }
@@ -205,9 +205,9 @@ export function CodeEditor({
     return (
       <div
         style={{ height }}
-        className="w-full rounded-2xl border border-border/80 bg-card/60 p-4 font-mono text-xs text-muted-foreground animate-pulse flex items-center justify-center"
+        className="w-full rounded-2xl border border-border bg-surface-muted p-4 font-mono text-xs text-muted-foreground flex items-center justify-center"
       >
-        <span>Loading CodeMirror editor...</span>
+        <span>Loading editor...</span>
       </div>
     );
   }
@@ -215,31 +215,31 @@ export function CodeEditor({
   return (
     <div
       className={cn(
-        "flex flex-col rounded-2xl border border-border/80 bg-card/80 overflow-hidden shadow-2xs transition-all",
+        "flex flex-col rounded-2xl border border-border bg-card overflow-hidden transition-ui",
         isFullScreen && "fixed inset-0 z-50 rounded-none border-none bg-background",
         className
       )}
     >
       {/* Editor Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-border/60 bg-muted/30 text-xs select-none">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-border bg-surface-muted text-xs select-none">
         <div className="flex items-center gap-2">
-          <span className="font-heading font-bold text-foreground text-xs uppercase tracking-wider">
+          <span className="font-mono font-semibold text-foreground text-xs uppercase tracking-wide">
             {language}
           </span>
           {onRun && (
-            <span className="hidden sm:inline-block text-[10px] text-muted-foreground/70 font-mono">
-              (Ctrl+Enter to run)
+            <span className="hidden sm:inline-block text-xs text-fg-subtle font-mono">
+              Ctrl+Enter to run
             </span>
           )}
         </div>
 
         {/* Toolbar Controls */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           {/* Font Size Selector */}
           <select
             value={fontSize}
-            onChange={(e) => setFontSize(e.target.value as any)}
-            className="h-7 rounded-lg bg-card border border-border/60 px-1.5 text-[11px] font-mono text-muted-foreground focus:outline-none"
+            onChange={(e) => setFontSize(e.target.value as "12px" | "13px" | "14px" | "16px")}
+            className="h-8 rounded-lg bg-card border border-border px-2 text-xs font-mono text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
             aria-label="Editor Font Size"
           >
             <option value="12px">12px</option>
@@ -252,10 +252,10 @@ export function CodeEditor({
           <button
             type="button"
             onClick={copyCode}
-            className="flex items-center gap-1 h-7 px-2 rounded-lg bg-card hover:bg-muted text-[11px] font-semibold text-muted-foreground hover:text-foreground border border-border/60 transition-colors cursor-pointer"
+            className="flex items-center gap-1 h-8 px-2.5 rounded-lg bg-card hover:bg-surface-sunken text-xs font-medium text-muted-foreground hover:text-foreground border border-border transition-ui cursor-pointer"
             title="Copy code to clipboard"
           >
-            {copied ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
+            {copied ? <Check className="size-3.5 text-success-text" /> : <Copy className="size-3.5" />}
             <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
           </button>
 
@@ -264,10 +264,10 @@ export function CodeEditor({
             <button
               type="button"
               onClick={onReset}
-              className="flex items-center gap-1 h-7 px-2 rounded-lg bg-card hover:bg-muted text-[11px] font-semibold text-muted-foreground hover:text-foreground border border-border/60 transition-colors cursor-pointer"
+              className="flex items-center gap-1 h-8 px-2.5 rounded-lg bg-card hover:bg-surface-sunken text-xs font-medium text-muted-foreground hover:text-foreground border border-border transition-ui cursor-pointer"
               title="Reset code to starter template"
             >
-              <RotateCcw className="size-3" />
+              <RotateCcw className="size-3.5" />
               <span className="hidden sm:inline">Reset</span>
             </button>
           )}
@@ -276,10 +276,10 @@ export function CodeEditor({
           <button
             type="button"
             onClick={clearCode}
-            className="flex items-center gap-1 h-7 px-2 rounded-lg bg-card hover:bg-muted text-[11px] font-semibold text-muted-foreground hover:text-foreground border border-border/60 transition-colors cursor-pointer"
+            className="flex items-center gap-1 h-8 px-2.5 rounded-lg bg-card hover:bg-surface-sunken text-xs font-medium text-muted-foreground hover:text-foreground border border-border transition-ui cursor-pointer"
             title="Clear editor"
           >
-            <Trash2 className="size-3" />
+            <Trash2 className="size-3.5" />
             <span className="hidden sm:inline">Clear</span>
           </button>
 
@@ -287,8 +287,9 @@ export function CodeEditor({
           <button
             type="button"
             onClick={() => setIsFullScreen(!isFullScreen)}
-            className="flex items-center justify-center size-7 rounded-lg bg-card hover:bg-muted text-muted-foreground hover:text-foreground border border-border/60 transition-colors cursor-pointer"
+            className="flex items-center justify-center size-8 rounded-lg bg-card hover:bg-surface-sunken text-muted-foreground hover:text-foreground border border-border transition-ui cursor-pointer"
             title={isFullScreen ? "Exit Fullscreen" : "Fullscreen"}
+            aria-label={isFullScreen ? "Exit Fullscreen" : "Fullscreen"}
           >
             {isFullScreen ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
           </button>

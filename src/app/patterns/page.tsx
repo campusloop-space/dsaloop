@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Layers3 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getPatternsIndex } from "@/lib/data/problems";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { CuteSparkle } from "@/components/ui/cute-illustrations";
 
 export const metadata: Metadata = buildMetadata({
   title: "Algorithm Patterns Explorer | DSALoop",
@@ -20,16 +19,12 @@ export default function PatternsPage() {
     <div className="container py-10 md:py-12">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Patterns", path: "/patterns" }]} />
 
-      <header className="mt-5 max-w-3xl">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card px-3 py-1 text-xs font-semibold text-muted-foreground shadow-2xs">
-          <CuteSparkle className="size-3.5 text-primary" />
-          <span>Pattern Recognition Lab</span>
-        </div>
-        <h1 className="mt-3 font-heading text-3xl sm:text-4xl font-black tracking-tight text-foreground">
+      <header className="mt-6 max-w-3xl">
+        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
           Algorithmic Patterns
         </h1>
         <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
-          Pattern recognition is the single fastest shortcut from random LeetCode grinding to real interview problem-solving intuition.
+          Pattern recognition turns random problem grinding into repeatable interview intuition.
         </p>
       </header>
 
@@ -38,24 +33,24 @@ export default function PatternsPage() {
           <Link
             key={p.slug}
             href={`/patterns/${p.slug}`}
-            className="group rounded-2xl border border-border/80 bg-card p-5 shadow-2xs transition-all hover:border-border-strong hover:shadow-sm flex flex-col justify-between"
+            className="group rounded-2xl border border-border bg-card p-5 transition-ui hover:border-border-strong flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-heading text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                <h2 className="font-heading text-lg font-bold text-foreground group-hover:text-brand-text transition-ui">
                   {p.name}
                 </h2>
-                <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:bg-primary group-hover:text-white transition-colors">
-                  <ArrowRight className="size-3.5" />
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-muted-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-ui">
+                  <ArrowRight className="size-4" />
                 </div>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground line-clamp-3">
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground line-clamp-3">
                 {p.description}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs">
-              <span className="font-semibold text-primary">{p.problemCount} curated problems</span>
-              <span className="text-[11px] text-muted-foreground">O(n) target</span>
+            <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs">
+              <span className="font-semibold text-brand-text tabular-nums">{p.problemCount} curated problems</span>
+              <span className="text-fg-subtle">O(n) target</span>
             </div>
           </Link>
         ))}
